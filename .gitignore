@@ -1,0 +1,10 @@
+*.exe
+*.obj
+*.suo
+
+SynthSharpLib/bin
+SynthSharpLib/obj
+
+SynthSharpGui/bin
+SynthSharpGui/obj
+
