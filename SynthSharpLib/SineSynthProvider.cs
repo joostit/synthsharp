@@ -8,26 +8,56 @@ namespace SynthSharpLib
 {
 	class SineSynthProvider : SynthWaveProvider
 	{
+		double lastAmplitude = 0;
 
-		int sample;
+		// Current Phase value (always in linear range). 
+		double currentPhase = 0;
+
+		// constant to convert from frequency to phase 
+		double alpha;
+
+		double currentAmplitude = 0;
 
 		public SineSynthProvider()
 		{
 			Frequency = 1000;
-			Amplitude = 0.25f; // let's not hurt our ears            
+			Amplitude = 0.25f; // let's not hurt our ears     
+			alpha = 2 * Math.PI / WaveFormat.SampleRate;
+			currentAmplitude = Amplitude;
 		}
 
 
 		public override int Read(float[] buffer, int offset, int sampleCount)
 		{
-			int sampleRate = WaveFormat.SampleRate;
-			for (int n = 0; n < sampleCount; n++)
+			for (int iBuff = 0; iBuff < sampleCount; iBuff++)
 			{
-				buffer[n + offset] = (float)(Amplitude * Math.Sin((2 * Math.PI * sample * Frequency) / sampleRate));
-				sample++;
-				if (sample >= sampleRate) sample = 0;
+				buffer[iBuff] = (float) createNextSample();
 			}
+
 			return sampleCount;
+		}
+
+
+		public override double createNextSample()
+		{
+			double retVal = 0;
+
+			// wrap the phase around, to reduce quantization effects 
+			if (currentPhase > Math.PI)
+			{
+				currentPhase -= 2 * Math.PI;
+
+				if (lastAmplitude != Amplitude)
+				{
+					currentAmplitude = Amplitude;
+				}
+			}
+
+			retVal = (float)(currentAmplitude * Math.Sin(currentPhase));
+			currentPhase += alpha * Frequency;
+
+			lastAmplitude = currentAmplitude;
+			return retVal;
 		}
 
 	}

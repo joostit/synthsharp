@@ -30,13 +30,15 @@ namespace SynthSharpGui
 		private Point cursorPos;
 		private volatile Boolean mousePositionValid;
 
-		private int keys = 52;
+		private int keys = 76;
 
 		public MainWindow()
 		{
 			InitializeComponent();
 
 			synth = new Synth();
+
+			SettingsGroup.DataContext =synth.settings;
 			synth.init();
 
 			updateTimer = new System.Threading.Timer(new System.Threading.TimerCallback(updateTouch), null, 500, touchUpdateInterval);
@@ -46,55 +48,86 @@ namespace SynthSharpGui
 
 		private void updateTouch(object state)
 		{
-			synth.updateOutput((mouseDown && mousePositionValid), mouseYToYPercentage(cursorPos.Y) / 100.0, keyToFrequency(mouseXToPitch(cursorPos.X)));
+			Boolean keydown = (mouseDown && mousePositionValid);
+			double amplitude = 0;
+
+			if (keydown)
+			{
+				amplitude = toLogAmplitude(mouseYToYPercentage(cursorPos.Y));
+			}
+			synth.updateOutput(keydown, amplitude, mouseXToPitch(cursorPos.X));
 		}
+
+
+		/// <summary>
+		/// Calculates a percentage to logarithmic amplitude, from -96 to 0 dB
+		/// </summary>
+		/// <param name="percentage"></param>
+		/// <returns></returns>
+		private double toLogAmplitude(double percentage)
+		{
+			double maxAtt = 74;
+			double dbVal = (((100.0 - percentage) * maxAtt) / 100.0) * -1;
+			return Math.Pow(10, dbVal / 20.0);
+		}
+
 
 		private void keypad_MouseMove_1(object sender, MouseEventArgs e)
 		{
 			mouseDown = (Mouse.LeftButton == MouseButtonState.Pressed);
 
 			Point cursor = Mouse.GetPosition(keypad);
-			cursorPos = new Point(cursor.X, keypad.RenderSize.Height -cursor.Y);
+			cursorPos = new Point(cursor.X, keypad.RenderSize.Height - cursor.Y);
 			mousePositionValid = true;
-			updateMouse();
+			updateLabels();
 		}
 
-
-		private void updateMouse()
+		private Point getCursorPos()
 		{
-			if (mouseDown && mousePositionValid)
-			{
-				double mouseX = cursorPos.X;
-				int keyNumber = mouseXToKey(mouseX);
-				double pitch = mouseXToPitch(mouseX);
-				double f = keyToFrequency(pitch);
-				double yVal = Math.Round(mouseYToYPercentage(cursorPos.Y), 1);
-				mouseXyLabel.Content = mouseX.ToString() + " - " + cursorPos.Y.ToString();
-				keyLabel.Content = Math.Round(pitch, 2).ToString() + "  " + Math.Round(f, 3).ToString() + "Hz  (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
-			}
-			else
-			{
-				mouseXyLabel.Content = "-";
-				keyLabel.Content = "-";
-			}
+			Point cursor = Mouse.GetPosition(keypad);
+			return new Point(cursor.X, keypad.RenderSize.Height - cursor.Y);
+		}
+
+		private bool isMouseValid()
+		{
+			return (Mouse.LeftButton == MouseButtonState.Pressed);
+		}
+
+		private void updateLabels()
+		{
+			//if (mouseDown && mousePositionValid)
+			//{
+			//	double mouseX = cursorPos.X;
+			//	int keyNumber = mouseXToKey(mouseX);
+			//	double pitch = mouseXToPitch(mouseX);
+			//	double f = keyToFrequency(pitch);
+			//	double yVal = Math.Round(mouseYToYPercentage(cursorPos.Y), 1);
+			//	mouseXyLabel.Content = mouseX.ToString() + " - " + cursorPos.Y.ToString();
+			//	keyLabel.Content = Math.Round(pitch, 2).ToString() + "  " + Math.Round(f, 3).ToString() + "Hz  (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
+			//}
+			//else
+			//{
+			//	mouseXyLabel.Content = "-";
+			//	keyLabel.Content = "-";
+			//}
 		}
 
 		private void keypad_MouseDown_1(object sender, MouseButtonEventArgs e)
 		{
 			mouseDown = true;
-			updateMouse();
+			updateLabels();
 		}
 
 		private void keypad_MouseUp_1(object sender, MouseButtonEventArgs e)
 		{
 			mouseDown = false;
-			updateMouse();
+			updateLabels();
 		}
 
 		private void keypad_MouseLeave_1(object sender, MouseEventArgs e)
 		{
 			mousePositionValid = false;
-			updateMouse();
+			updateLabels();
 		}
 
 
@@ -260,17 +293,6 @@ namespace SynthSharpGui
 		}
 
 
-		/// <summary>
-		/// Converts the key to an audio frequency
-		/// </summary>
-		/// <param name="key">The key. Lowest A = 0</param>
-		/// <returns></returns>
-		private double keyToFrequency(double key)
-		{
-			double retVal = 0;
-			retVal = Math.Pow(2, ((key - 48) / 12.0)) * 440.0;	// Note that the a' is the 48th key instead of 49th, because the index is zero based
-			return retVal;
-		}
 
 	}
 }

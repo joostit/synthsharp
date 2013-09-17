@@ -9,10 +9,10 @@ namespace SynthSharpLib
 {
 	public abstract class SynthWaveProvider : WaveProvider32
 	{
+		public virtual float Frequency { get; set; }
+		public virtual float Amplitude { get; set; }
 
-
-		public float Frequency { get; set; }
-		public float Amplitude { get; set; }
+		public abstract double createNextSample();
 
 	}
 }
