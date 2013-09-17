@@ -8,6 +8,7 @@
         <DockPanel DockPanel.Dock="Bottom" Name="labelDock" HorizontalAlignment="Stretch"  VerticalAlignment="Stretch">
             <Label Name="mouseXyLabel" DockPanel.Dock="Left" Content="MouseXY" />
             <Label Name="keyLabel" DockPanel.Dock="Right" HorizontalAlignment="Right" Content="Key"/>
+            
         </DockPanel>
         
         <Canvas Margin="20,10,20,10" Name="keypad"  PreviewMouseMove="keypad_MouseMove_1" PreviewMouseDown="keypad_MouseDown_1" PreviewMouseUp="keypad_MouseUp_1" MouseLeave="keypad_MouseLeave_1"/>

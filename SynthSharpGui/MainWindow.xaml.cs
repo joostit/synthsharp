@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SynthSharpLib;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,17 +21,33 @@ namespace SynthSharpGui
 	/// </summary>
 	public partial class MainWindow : Window
 	{
-		private int keys = 28;
+
+		private Synth synth;
+		private System.Threading.Timer updateTimer;
+		private const int touchUpdateInterval = 20;
+
+		private volatile Boolean mouseDown;
+		private Point cursorPos;
+		private volatile Boolean mousePositionValid;
+
+		private int keys = 52;
 
 		public MainWindow()
 		{
 			InitializeComponent();
+
+			synth = new Synth();
+			synth.init();
+
+			updateTimer = new System.Threading.Timer(new System.Threading.TimerCallback(updateTouch), null, 500, touchUpdateInterval);
 		}
 
-		private Boolean mouseDown;
-		private Point cursorPos;
-		private Boolean mousePositionValid;
 
+
+		private void updateTouch(object state)
+		{
+			synth.updateOutput((mouseDown && mousePositionValid), mouseYToYPercentage(cursorPos.Y) / 100.0, keyToFrequency(mouseXToPitch(cursorPos.X)));
+		}
 
 		private void keypad_MouseMove_1(object sender, MouseEventArgs e)
 		{
@@ -47,10 +64,13 @@ namespace SynthSharpGui
 		{
 			if (mouseDown && mousePositionValid)
 			{
-				int keyNumber = mouseXToKey(cursorPos.X);
+				double mouseX = cursorPos.X;
+				int keyNumber = mouseXToKey(mouseX);
+				double pitch = mouseXToPitch(mouseX);
+				double f = keyToFrequency(pitch);
 				double yVal = Math.Round(mouseYToYPercentage(cursorPos.Y), 1);
-				mouseXyLabel.Content = cursorPos.X.ToString() + " - " + cursorPos.Y.ToString();
-				keyLabel.Content = keyNumber.ToString() + " (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
+				mouseXyLabel.Content = mouseX.ToString() + " - " + cursorPos.Y.ToString();
+				keyLabel.Content = Math.Round(pitch, 2).ToString() + "  " + Math.Round(f, 3).ToString() + "Hz  (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
 			}
 			else
 			{
@@ -77,7 +97,6 @@ namespace SynthSharpGui
 			updateMouse();
 		}
 
-		
 
 		private void Window_Loaded_1(object sender, RoutedEventArgs e)
 		{
@@ -215,6 +234,15 @@ namespace SynthSharpGui
 			return key;
 		}
 
+
+		private double mouseXToPitch(double mouseX)
+		{
+			double keyWidth = getKeyWidth();
+			double pitch = 0;
+			pitch = ((mouseX - (keyWidth / 2.0)) / keyWidth);
+			return pitch;
+		}
+
 		private double mouseYToYPercentage(double mouseY)
 		{
 			return (mouseY / keypad.RenderSize.Height) * 100.0;
@@ -229,6 +257,19 @@ namespace SynthSharpGui
 		private void Window_SizeChanged_1(object sender, SizeChangedEventArgs e)
 		{
 			drawKeys();
+		}
+
+
+		/// <summary>
+		/// Converts the key to an audio frequency
+		/// </summary>
+		/// <param name="key">The key. Lowest A = 0</param>
+		/// <returns></returns>
+		private double keyToFrequency(double key)
+		{
+			double retVal = 0;
+			retVal = Math.Pow(2, ((key - 48) / 12.0)) * 440.0;	// Note that the a' is the 48th key instead of 49th, because the index is zero based
+			return retVal;
 		}
 
 	}
