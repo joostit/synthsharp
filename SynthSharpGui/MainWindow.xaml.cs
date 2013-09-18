@@ -32,6 +32,8 @@ namespace SynthSharpGui
 
 		private int keys = 76;
 
+		private int? keyboardKey = null;
+
 		public MainWindow()
 		{
 			InitializeComponent();
@@ -51,11 +53,19 @@ namespace SynthSharpGui
 			Boolean keydown = (mouseDown && mousePositionValid);
 			double amplitude = 0;
 
-			if (keydown)
+			if (keyboardKey != null)
 			{
-				amplitude = toLogAmplitude(mouseYToYPercentage(cursorPos.Y));
+				synth.updateOutput(true, .99f, keyboardKey.Value);
 			}
-			synth.updateOutput(keydown, amplitude, mouseXToPitch(cursorPos.X));
+			else
+			{
+
+				if (keydown)
+				{
+					amplitude = toLogAmplitude(mouseYToYPercentage(cursorPos.Y));
+				}
+				synth.updateOutput(keydown, amplitude, mouseXToPitch(cursorPos.X));
+			}
 		}
 
 
@@ -290,6 +300,71 @@ namespace SynthSharpGui
 		private void Window_SizeChanged_1(object sender, SizeChangedEventArgs e)
 		{
 			drawKeys();
+		}
+
+		private void Window_PreviewKeyDown_1(object sender, KeyEventArgs e)
+		{
+			keyboardKey = getKeyByKeyboardKey(e.Key);
+		}
+
+
+		private int? getKeyByKeyboardKey(Key key)
+		{
+			switch (key)
+			{
+				case Key.Z:		// C
+					return 39;
+				case Key.S:		// C#
+					return 40;
+				case Key.X:		// D
+					return 41;
+				case Key.D:		// D#
+					return 42;
+				case Key.C:		// E
+					return 43;
+				case Key.V:		// F
+					return 44;
+				case Key.G:		// F#
+					return 45;
+				case Key.B:		// G
+					return 46;
+				case Key.H:		// G#
+					return 47;
+				case Key.N:		// A
+					return 48;
+				case Key.J:		// A#
+					return 49;
+				case Key.M:		// B
+					return 50;
+				case Key.OemComma:		// C
+					return 51;
+				case Key.L:		// C #
+					return 52;
+				case Key.OemPeriod:		// D
+					return 53;
+				case Key.OemSemicolon:	// D #
+					return 54;
+				case Key.OemQuestion:	// E
+					return 55;
+				default:
+					return null;
+			}
+		}
+
+		private void Window_PreviewKeyUp_1(object sender, KeyEventArgs e)
+		{
+			int? pressed = getKeyByKeyboardKey(e.Key);
+
+			if (pressed != null)
+			{
+				if (keyboardKey != null)
+				{
+					if (keyboardKey.Value == pressed.Value)
+					{
+						keyboardKey = null;
+					}
+				}
+			}
 		}
 
 
