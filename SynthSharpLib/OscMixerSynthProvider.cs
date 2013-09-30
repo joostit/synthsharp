@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	class OscMixerSynthProvider : SynthWaveProvider
+	public class OscMixerSynthProvider : SynthWaveProviderBase
 	{
 
 		public Dictionary<OscillatorSettings, MultiwaveOsc> Oscillators { get; private set; }
@@ -24,7 +24,7 @@ namespace SynthSharpLib
 					base.Frequency = value;
 					foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
 					{
-						kvp.Value.Frequency = calculateShiftCents(value * kvp.Key.FrequencyFactor, kvp.Key.PitchShift);
+						kvp.Value.Frequency = calculateShiftCents(value * kvp.Key.FrequencyFactor, kvp.Key.PitchShiftCents);
 					}
 				}
 			}
@@ -119,5 +119,24 @@ namespace SynthSharpLib
 			return retval;
 		}
 
+		private float key = 0;
+
+		public override float Key
+		{
+			get
+			{
+				return key;
+			}
+			set
+			{
+				key = value;
+				foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
+				{
+					float resultKey = key + kvp.Key.PitchShiftNotes;
+					float fKey = keyToFrequency(resultKey);
+					kvp.Value.Frequency = fKey + calculateShiftCents(fKey * kvp.Key.FrequencyFactor, kvp.Key.PitchShiftCents);
+				}
+			}
+		}
 	}
 }

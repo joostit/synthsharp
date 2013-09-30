@@ -3,15 +3,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:synthSharp="clr-namespace:SynthSharpGui"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="120">
-    <Grid>
+    <Grid Name="MainGrid" DataContext="{Binding}">
         <DockPanel  LastChildFill="true" >
-
+            <DockPanel.Resources>
+                <synthSharp:AmplitudeConverter x:Key="amplitudeConverter"/>
+                <synthSharp:EnumButtonConverter x:Key="enumButtonConverter"/>
+                <synthSharp:OctavesConverter x:Key="OctavesConverter"/>
+            </DockPanel.Resources>
+            
             <StackPanel DockPanel.Dock="Bottom">
-               
+
                 <GroupBox Header="Tone" DockPanel.Dock="Bottom">
-                
+
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition/>
@@ -21,26 +27,26 @@
                             <ColumnDefinition Width="auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Label Grid.Row="0" Grid.Column="0">Octaves</Label>
-                        <TextBox Name="pitchBox" Grid.Row="0" Grid.Column="1" />
-                        
-                        <Label Grid.Row="1" Grid.Column="0">Cents</Label>
-                        <TextBox Name="centsBox" Grid.Row="1" Grid.Column="1" />
-                    </Grid>
-                    
+                        <Label Grid.Row="0" Grid.Column="0">Transp</Label>
+                        <TextBox Name="transpBox" Grid.Row="0" Grid.Column="1" Width="50" Text="{Binding Path=PitchShiftNotes}"/>
 
-                    
-            </GroupBox>
-            
-            <GroupBox Header="Wave" >
-                <StackPanel>
-                    <RadioButton Name="sineButton" IsChecked="True">Sine</RadioButton>
-                    <RadioButton Name="blockButton">Block</RadioButton>
-                    <RadioButton Name="sawButton">Saw</RadioButton>
-                </StackPanel>
-            </GroupBox>
+                        <Label Grid.Row="1" Grid.Column="0">Cents</Label>
+                        <TextBox Name="centsBox" Grid.Row="1" Grid.Column="1" Width="50" Text="{Binding Path=PitchShiftCents}"/>
+                    </Grid>
+
+                </GroupBox>
+
+                <GroupBox Header="Wave" >
+
+                    <StackPanel>
+                        <RadioButton Name="sineButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource enumButtonConverter}, ConverterParameter=Sine}">Sine</RadioButton>
+                        <RadioButton Name="blockButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource enumButtonConverter}, ConverterParameter=Block}">Block</RadioButton>
+                        <RadioButton Name="sawButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource enumButtonConverter}, ConverterParameter=Saw}">Saw</RadioButton>
+                    </StackPanel>
+                </GroupBox>
             </StackPanel>
-            <Slider HorizontalAlignment="Center" DockPanel.Dock="Top" Orientation="Vertical" VerticalContentAlignment="Stretch"></Slider>
+            <Label DockPanel.Dock="Top" HorizontalAlignment="Center">Power</Label>
+            <Slider HorizontalAlignment="Center" DockPanel.Dock="Top" Orientation="Vertical" VerticalContentAlignment="Stretch" Minimum="-85" Maximum="0" Value="{Binding Path=Amplitude, Converter={StaticResource amplitudeConverter}}"></Slider>
         </DockPanel>
 
     </Grid>

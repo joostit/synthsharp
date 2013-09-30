@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	class BlockSynthProvider : SynthWaveProvider
+	class BlockSynthProvider : SynthWaveProviderBase
 	{
 
 		double lastAmplitude = 0;

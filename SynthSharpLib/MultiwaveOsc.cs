@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	public class MultiwaveOsc: SynthWaveProvider
+	public class MultiwaveOsc: SynthWaveProviderBase
 	{
 		private Waveforms currentWaveform = Waveforms.Sine;
 

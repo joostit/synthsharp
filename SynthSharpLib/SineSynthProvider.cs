@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	class SineSynthProvider : SynthWaveProvider
+	class SineSynthProvider : SynthWaveProviderBase
 	{
 		double lastAmplitude = 0;
 
@@ -60,5 +60,6 @@ namespace SynthSharpLib
 			return retVal;
 		}
 
+		
 	}
 }

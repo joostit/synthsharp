@@ -24,5 +24,11 @@ namespace SynthSharpGui
 		{
 			InitializeComponent();
 		}
+
+		public void setDataContext(object dc)
+		{
+			MainGrid.DataContext = dc;
+		}
+
 	}
 }

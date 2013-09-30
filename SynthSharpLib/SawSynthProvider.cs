@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	class SawSynthProvider : SynthWaveProvider
+	class SawSynthProvider : SynthWaveProviderBase
 	{
 		double lastAmplitude = 0;
 		double sawPosition = 0;

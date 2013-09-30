@@ -59,7 +59,7 @@
     <Compile Include="Synth.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SynthSettings.cs" />
-    <Compile Include="SynthWaveProvider.cs" />
+    <Compile Include="SynthWaveProviderBase.cs" />
     <Compile Include="Waveforms.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

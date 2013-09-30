@@ -1,35 +1,34 @@
-﻿<Window x:Class="SynthSharpGui.MainWindow"
+﻿<Window xmlns:SynthSharpGui="clr-namespace:SynthSharpGui"  x:Class="SynthSharpGui.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SynthSharp" Height="400" Width="966" Loaded="Window_Loaded_1" SizeChanged="Window_SizeChanged_1"
+        Title="SynthSharp" Height="600" Width="1000" Loaded="Window_Loaded_1" SizeChanged="Window_SizeChanged_1"
         PreviewKeyDown="Window_PreviewKeyDown_1"
         PreviewKeyUp="Window_PreviewKeyUp_1" Closing="Window_Closing_1">
-    <DockPanel LastChildFill="True">
-        <Grid DockPanel.Dock="Right">
-            <Slider Name="Osc1Amp" Orientation="Vertical"/>
-            
-        </Grid>
-        
-        <Grid DockPanel.Dock="Bottom">
-            <GroupBox DataContext="{Binding}" Name="SettingsGroup" Header="Settings">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Canvas Grid.Row="0" Margin="20,10,20,10" Name="keypad" PreviewMouseMove="keypad_MouseMove_1" PreviewMouseDown="keypad_MouseDown_1" PreviewMouseUp="keypad_MouseUp_1" MouseLeave="keypad_MouseLeave_1"/>
+
+
+            <GroupBox Grid.Row="1" DataContext="{Binding}" Name="SettingsGroup" Header="Keyboard Settings">
                 <CheckBox Content="Quantization" IsChecked="{Binding Quantization}"/>
             </GroupBox>
-        </Grid>
-        
-        <DockPanel Name="stack"  LastChildFill="True" DockPanel.Dock="Top">
-            <Label DockPanel.Dock="Top" HorizontalAlignment="Center" VerticalAlignment="Stretch" Content="Continuum Synth panel"/>
-       
-            <DockPanel DockPanel.Dock="Bottom" Name="labelDock" HorizontalAlignment="Stretch"  VerticalAlignment="Stretch">
-                <Label Name="mouseXyLabel" DockPanel.Dock="Left" Content="MouseXY" />
-                <Label Name="keyLabel" DockPanel.Dock="Right" HorizontalAlignment="Right" Content="Key"/>
-            
-            </DockPanel>
-        
-            <Canvas Margin="20,10,20,10" Name="keypad" PreviewMouseMove="keypad_MouseMove_1" PreviewMouseDown="keypad_MouseDown_1" PreviewMouseUp="keypad_MouseUp_1" MouseLeave="keypad_MouseLeave_1"/>
-        </DockPanel>
 
 
-    </DockPanel>
+        <GroupBox Grid.Row="2" Name="MixerGroup" Header="Synthesizer settings">
+            <SynthSharpGui:SynthMixer x:Name="SynthSettingsPanel" />
+        </GroupBox>
+
+    </Grid>
 
 
 </Window>

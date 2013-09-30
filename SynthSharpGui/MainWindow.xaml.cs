@@ -43,6 +43,8 @@ namespace SynthSharpGui
 			SettingsGroup.DataContext =synth.settings;
 			synth.init();
 
+			SynthSettingsPanel.initialize(synth);
+
 			updateTimer = new System.Threading.Timer(new System.Threading.TimerCallback(updateTouch), null, 500, touchUpdateInterval);
 		}
 
@@ -55,7 +57,6 @@ namespace SynthSharpGui
 
 			if (keyboardKey != null)
 			{
-				//synth.updateOutput(true, .99f, keyboardKey.Value);
 				synth.noteOn(keyboardKey.Value, .99f);
 			}
 			else
@@ -70,7 +71,6 @@ namespace SynthSharpGui
 				{
 					synth.noteOff(0);
 				}
-				//synth.updateOutput(keydown, amplitude, mouseXToPitch(cursorPos.X));
 			}
 		}
 
@@ -378,7 +378,7 @@ namespace SynthSharpGui
 			synth.Dispose();
 		}
 
-
+	
 
 	}
 }

@@ -6,6 +6,9 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid>
+        <StackPanel Name="OscStack" Orientation="Horizontal">
             
+        </StackPanel>
+
     </Grid>
 </UserControl>

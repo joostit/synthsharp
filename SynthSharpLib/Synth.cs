@@ -10,11 +10,12 @@ namespace SynthSharpLib
 {
     public class Synth : IDisposable, IMidiTarget
     {
+		public OscMixerSynthProvider Mixer { get; private set; }
 
 		public SynthSettings settings;
 
 		private IWavePlayer outputDriver;
-		private SynthWaveProvider waveProvider;
+		private SynthWaveProviderBase waveProvider;
 
 		private ControllerParams currentControls = new ControllerParams();
 		private ControllerParams previousControls = new ControllerParams();
@@ -31,14 +32,14 @@ namespace SynthSharpLib
 
 		public void init()
 		{
-			SynthWaveProvider sin1 = new SineSynthProvider();
-			SynthWaveProvider sin2 = new SineSynthProvider();
-			SynthWaveProvider sin3 = new SineSynthProvider();
-			SynthWaveProvider sin4 = new SineSynthProvider();
-			SynthWaveProvider sin5 = new SineSynthProvider();
-			SynthWaveProvider saw1 = new SawSynthProvider();
-			SynthWaveProvider saw2 = new SineSynthProvider();
-			List<SynthWaveProvider> oscs = new List<SynthWaveProvider>();
+			SynthWaveProviderBase sin1 = new SineSynthProvider();
+			SynthWaveProviderBase sin2 = new SineSynthProvider();
+			SynthWaveProviderBase sin3 = new SineSynthProvider();
+			SynthWaveProviderBase sin4 = new SineSynthProvider();
+			SynthWaveProviderBase sin5 = new SineSynthProvider();
+			SynthWaveProviderBase saw1 = new SawSynthProvider();
+			SynthWaveProviderBase saw2 = new SineSynthProvider();
+			List<SynthWaveProviderBase> oscs = new List<SynthWaveProviderBase>();
 
 			oscs.Add(sin1);
 			oscs.Add(sin2);
@@ -48,53 +49,53 @@ namespace SynthSharpLib
 			oscs.Add(saw1);
 			oscs.Add(saw2);
 
-			OscMixerSynthProvider mixer = new OscMixerSynthProvider();
+			Mixer = new OscMixerSynthProvider();
 			
 			OscillatorSettings sets;
 
 			sets = new OscillatorSettings();
 			sets.Amplitude = 1f;
-			sets.FrequencyFactor = 1;
-			sets.PitchShift = 0;
+			sets.PitchShiftCents = 0;
+			sets.PitchShiftNotes = 0;
 			sets.Waveform = Waveforms.Sine;
-			mixer.AddOscillator(sets);
+			Mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
 			sets.Amplitude = .9f;
-			sets.FrequencyFactor = 5;
-			sets.PitchShift = 0;
+			sets.PitchShiftCents = 0;
+			sets.PitchShiftNotes = 12;
 			sets.Waveform = Waveforms.Sine;
-			mixer.AddOscillator(sets);
+			Mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
 			sets.Amplitude = .7f;
-			sets.FrequencyFactor = 3;
-			sets.PitchShift = 10;
+			sets.PitchShiftCents = 10;
+			sets.PitchShiftNotes = 24;
 			sets.Waveform = Waveforms.Sine;
-			mixer.AddOscillator(sets);
+			Mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
 			sets.Amplitude = .5f;
-			sets.FrequencyFactor = 4;
-			sets.PitchShift = 8;
+			sets.PitchShiftCents = 8;
+			sets.PitchShiftNotes = 36;
 			sets.Waveform = Waveforms.Sine;
-			mixer.AddOscillator(sets);
+			Mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
 			sets.Amplitude = .4f;
-			sets.FrequencyFactor = 4;
-			sets.PitchShift = 15;
+			sets.PitchShiftCents = 15;
+			sets.PitchShiftNotes = 48;
 			sets.Waveform = Waveforms.Sine;
-			mixer.AddOscillator(sets);
+			Mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
 			sets.Amplitude = .01f;
-			sets.FrequencyFactor = 6;
-			sets.PitchShift = 5;
+			sets.PitchShiftCents = 5;
+			sets.PitchShiftNotes = 5;
 			sets.Waveform = Waveforms.Sine;
-			mixer.AddOscillator(sets);
+			Mixer.AddOscillator(sets);
 
-			waveProvider = mixer;
+			waveProvider = Mixer;
 			waveProvider.SetWaveFormat(48000, 1);
 			waveProvider.Frequency = 1000;
 			waveProvider.Amplitude = 0f;
@@ -121,7 +122,7 @@ namespace SynthSharpLib
 		{
 			ControllerParams correctedControls = getCorrectedControllParams();
 			
-			waveProvider.Frequency = keyToFrequency(correctedControls.Key);
+			waveProvider.Key = (float) correctedControls.Key;
 
 			if (!correctedControls.Enabled) waveProvider.Amplitude = 0.000001f;
 			else waveProvider.Amplitude = correctedControls.Amplitude;
@@ -179,19 +180,6 @@ namespace SynthSharpLib
 			currentControls.Key = key;
 			currentControls.Amplitude = (float) amplitude;
 			currentControls.Enabled = enabled;
-		}
-
-
-		/// <summary>
-		/// Converts the key to an audio frequency
-		/// </summary>
-		/// <param name="key">The key. Lowest A = 0</param>
-		/// <returns></returns>
-		private float keyToFrequency(double key)
-		{
-			float retVal = 0;
-			retVal = (float)(Math.Pow(2, ((key - 48) / 12.0)) * 440.0);	// Note that the a' is the 48th key instead of 49th, because the index is zero based
-			return retVal;
 		}
 
 

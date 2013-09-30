@@ -26,18 +26,34 @@ namespace SynthSharpLib
 		}
 
 
-		private int pitchShift = 0;
+		private int pitchShiftNotes = 0;
 
-		public int PitchShift
+		public int PitchShiftNotes
 		{
 			get
 			{
-				return pitchShift;
+				return pitchShiftNotes;
 			}
 			set
 			{
-				pitchShift = value;
-				raisePropertyChanged("PitchShift");
+				pitchShiftNotes = value;
+				raisePropertyChanged("PitchShiftNotes");
+			}
+		}
+
+
+		private int pitchShiftCents = 0;
+
+		public int PitchShiftCents
+		{
+			get
+			{
+				return pitchShiftCents;
+			}
+			set
+			{
+				pitchShiftCents = value;
+				raisePropertyChanged("PitchShiftCents");
 			}
 		}
 
@@ -84,6 +100,15 @@ namespace SynthSharpLib
 			{
 				PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propId));
 			}
+		}
+
+		public OscillatorSettings()
+		{
+			Amplitude = 0.00001f;
+			FrequencyFactor = 1;
+			PitchShiftCents = 0;
+			PitchShiftNotes = 0;
+			Waveform = Waveforms.Sine;
 		}
 	}
 }
