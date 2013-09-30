@@ -3,8 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SynthSharp" Height="400" Width="966" Loaded="Window_Loaded_1" SizeChanged="Window_SizeChanged_1"
         PreviewKeyDown="Window_PreviewKeyDown_1"
-        PreviewKeyUp="Window_PreviewKeyUp_1">
+        PreviewKeyUp="Window_PreviewKeyUp_1" Closing="Window_Closing_1">
     <DockPanel LastChildFill="True">
+        <Grid DockPanel.Dock="Right">
+            <Slider Name="Osc1Amp" Orientation="Vertical"/>
+            
+        </Grid>
         
         <Grid DockPanel.Dock="Bottom">
             <GroupBox DataContext="{Binding}" Name="SettingsGroup" Header="Settings">

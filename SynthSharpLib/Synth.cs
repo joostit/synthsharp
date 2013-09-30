@@ -8,11 +8,12 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-    public class Synth
+    public class Synth : IDisposable, IMidiTarget
     {
+
 		public SynthSettings settings;
 
-		private WaveOut waveOut;
+		private IWavePlayer outputDriver;
 		private SynthWaveProvider waveProvider;
 
 		private ControllerParams currentControls = new ControllerParams();
@@ -47,42 +48,71 @@ namespace SynthSharpLib
 			oscs.Add(saw1);
 			oscs.Add(saw2);
 
-			OscMixerSynthProvider mixer = new OscMixerSynthProvider(oscs);
+			OscMixerSynthProvider mixer = new OscMixerSynthProvider();
+			
+			OscillatorSettings sets;
 
-			mixer.setMix(1, 0.8f);
-			mixer.shiftcents[1] = 5;
-			mixer.frequencyFactor[1] = 2;
+			sets = new OscillatorSettings();
+			sets.Amplitude = 1f;
+			sets.FrequencyFactor = 1;
+			sets.PitchShift = 0;
+			sets.Waveform = Waveforms.Sine;
+			mixer.AddOscillator(sets);
 
-			mixer.setMix(2, 0.7f);
-			mixer.shiftcents[2] = 10;
-			mixer.frequencyFactor[2] = 3;
+			sets = new OscillatorSettings();
+			sets.Amplitude = .9f;
+			sets.FrequencyFactor = 5;
+			sets.PitchShift = 0;
+			sets.Waveform = Waveforms.Sine;
+			mixer.AddOscillator(sets);
 
-			mixer.setMix(3, 0.5f);
-			mixer.shiftcents[3] = 8;
-			mixer.frequencyFactor[3] = 4f;
+			sets = new OscillatorSettings();
+			sets.Amplitude = .7f;
+			sets.FrequencyFactor = 3;
+			sets.PitchShift = 10;
+			sets.Waveform = Waveforms.Sine;
+			mixer.AddOscillator(sets);
 
-			mixer.setMix(4, 0.4f);
-			mixer.shiftcents[4] = 15;
-			mixer.frequencyFactor[4] = 5f;
+			sets = new OscillatorSettings();
+			sets.Amplitude = .5f;
+			sets.FrequencyFactor = 4;
+			sets.PitchShift = 8;
+			sets.Waveform = Waveforms.Sine;
+			mixer.AddOscillator(sets);
 
+			sets = new OscillatorSettings();
+			sets.Amplitude = .4f;
+			sets.FrequencyFactor = 4;
+			sets.PitchShift = 15;
+			sets.Waveform = Waveforms.Sine;
+			mixer.AddOscillator(sets);
 
-			mixer.setMix(5, 0f);
-			mixer.shiftcents[5] = 0;
-			mixer.frequencyFactor[5] = 0.5f;
-
-			mixer.setMix(6, 0.01f);
-			mixer.shiftcents[6] = 5;
-			mixer.frequencyFactor[6] = 1f;
+			sets = new OscillatorSettings();
+			sets.Amplitude = .01f;
+			sets.FrequencyFactor = 6;
+			sets.PitchShift = 5;
+			sets.Waveform = Waveforms.Sine;
+			mixer.AddOscillator(sets);
 
 			waveProvider = mixer;
 			waveProvider.SetWaveFormat(48000, 1);
 			waveProvider.Frequency = 1000;
-			waveProvider.Amplitude = 0.25f;
-			waveOut = new WaveOut();
-			waveOut.NumberOfBuffers = 2;
-			waveOut.DesiredLatency = 100;
-			waveOut.Init(waveProvider);
+			waveProvider.Amplitude = 0f;
 
+			string[] AsioDrivers = NAudio.Wave.AsioOut.GetDriverNames();
+			
+			NAudio.Wave.AsioOut asioDriver = new AsioOut(0);
+			//asioDriver.ShowControlPanel();
+			
+			outputDriver = asioDriver;
+			
+			//WaveOut waveout = new WaveOut();
+			//waveout.NumberOfBuffers = 2;
+			//waveout.DesiredLatency = 100;
+			//outputDriver = waveout;
+
+			outputDriver.Init(waveProvider);
+			outputDriver.Play();
 			updateTimer = new System.Threading.Timer(updateCallback, null, 500, 10);
 		}
 
@@ -90,12 +120,11 @@ namespace SynthSharpLib
 		public void updateCallback(object na)
 		{
 			ControllerParams correctedControls = getCorrectedControllParams();
-
-			waveProvider.Amplitude = correctedControls.Amplitude;
+			
 			waveProvider.Frequency = keyToFrequency(correctedControls.Key);
 
-			if ((waveOut.PlaybackState == PlaybackState.Playing) && !correctedControls.Enabled) waveOut.Stop();
-			if ((waveOut.PlaybackState != PlaybackState.Playing) && correctedControls.Enabled) waveOut.Play();
+			if (!correctedControls.Enabled) waveProvider.Amplitude = 0.000001f;
+			else waveProvider.Amplitude = correctedControls.Amplitude;
 
 			copyNewToOldControlState(correctedControls);
 		}
@@ -165,5 +194,22 @@ namespace SynthSharpLib
 			return retVal;
 		}
 
-    }
+
+		public void Dispose()
+		{
+			outputDriver.Dispose();
+		}
+
+		public void noteOn(float key, float amplitude)
+		{
+			currentControls.Key = key;
+			currentControls.Amplitude = amplitude;
+			currentControls.Enabled = true;
+		}
+
+		public void noteOff(float key)
+		{
+			currentControls.Enabled = false;
+		}
+	}
 }

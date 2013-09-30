@@ -9,14 +9,8 @@ namespace SynthSharpLib
 	class OscMixerSynthProvider : SynthWaveProvider
 	{
 
-		public int[] shiftcents;
-
-		private List<SynthWaveProvider> oscillators;
-		
-		private float[] mixer;
-
-		public float[] frequencyFactor;
-
+		public Dictionary<OscillatorSettings, MultiwaveOsc> Oscillators { get; private set; }
+	
 		public override float Frequency
 		{
 			get
@@ -28,10 +22,9 @@ namespace SynthSharpLib
 				if (value != base.Frequency)
 				{
 					base.Frequency = value;
-					for (int i = 0; i < oscillators.Count; i++)
+					foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
 					{
-						SynthWaveProvider osc = oscillators[i];
-						osc.Frequency = calculateShiftCents(value * frequencyFactor[i], shiftcents[i]);
+						kvp.Value.Frequency = calculateShiftCents(value * kvp.Key.FrequencyFactor, kvp.Key.PitchShift);
 					}
 				}
 			}
@@ -55,49 +48,46 @@ namespace SynthSharpLib
 			}
 		}
 
-		public void setMix(int index, float mix)
-		{
-			mixer[index] = mix;
-			updateMixer();
-		}
-
 
 		private void updateMixer()
 		{
 			float totalMix = 0;
-			for (int i = 0; i < mixer.Length; i++)
+			foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
 			{
-				totalMix += mixer[i];
+				totalMix += kvp.Key.Amplitude;
 			}
 
-			for (int i = 0; i < oscillators.Count; i++)
+			foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
 			{
-				oscillators[i].Amplitude = amplitude * (mixer[i] / totalMix);
+				kvp.Value.Amplitude = amplitude * (kvp.Key.Amplitude / totalMix);
 			}
 		}
 
 
-		public OscMixerSynthProvider(IEnumerable<SynthWaveProvider> synthProviders)
+		public OscMixerSynthProvider()
 		{
-			oscillators = new List<SynthWaveProvider>(synthProviders);
-			mixer = new float[oscillators.Count];
-			for (int i = 0; i < mixer.Length; i++)
+			Oscillators = new Dictionary<OscillatorSettings, MultiwaveOsc>();
+		}
+
+		public void AddOscillator(OscillatorSettings settings)
+		{
+			MultiwaveOsc osc = new MultiwaveOsc();
+			Oscillators.Add(settings, osc);
+			settings.PropertyChanged += settings_PropertyChanged;
+		}
+
+		void settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+		{
+			if (e.PropertyName.Equals("Amplitude"))
 			{
-				mixer[i] = 1;
+				updateMixer();
 			}
 
-			frequencyFactor = new float[oscillators.Count];
-			for (int i = 0; i < frequencyFactor.Length; i++)
+			if (e.PropertyName.Equals("Waveform"))
 			{
-				frequencyFactor[i] = 1;
+				OscillatorSettings sets = (OscillatorSettings) sender;
+				Oscillators[sets].CurrentWaveform = sets.Waveform;
 			}
-
-			shiftcents = new int[oscillators.Count];
-			for (int i = 0; i < frequencyFactor.Length; i++)
-			{
-				shiftcents[i] = 0;
-			}
-
 		}
 
 
@@ -121,10 +111,9 @@ namespace SynthSharpLib
 		{
 			double retval = 0;
 
-			for (int i = 0; i < oscillators.Count; i++)
+			foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
 			{
-				SynthWaveProvider osc = oscillators[i];
-				retval += osc.createNextSample();
+				retval += kvp.Value.createNextSample();
 			}
 
 			return retval;

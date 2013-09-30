@@ -55,7 +55,8 @@ namespace SynthSharpGui
 
 			if (keyboardKey != null)
 			{
-				synth.updateOutput(true, .99f, keyboardKey.Value);
+				//synth.updateOutput(true, .99f, keyboardKey.Value);
+				synth.noteOn(keyboardKey.Value, .99f);
 			}
 			else
 			{
@@ -63,8 +64,13 @@ namespace SynthSharpGui
 				if (keydown)
 				{
 					amplitude = toLogAmplitude(mouseYToYPercentage(cursorPos.Y));
+					synth.noteOn((float) mouseXToPitch(cursorPos.X), (float) amplitude);
 				}
-				synth.updateOutput(keydown, amplitude, mouseXToPitch(cursorPos.X));
+				else
+				{
+					synth.noteOff(0);
+				}
+				//synth.updateOutput(keydown, amplitude, mouseXToPitch(cursorPos.X));
 			}
 		}
 
@@ -110,10 +116,10 @@ namespace SynthSharpGui
 			//	double mouseX = cursorPos.X;
 			//	int keyNumber = mouseXToKey(mouseX);
 			//	double pitch = mouseXToPitch(mouseX);
-			//	double f = keyToFrequency(pitch);
+
 			//	double yVal = Math.Round(mouseYToYPercentage(cursorPos.Y), 1);
 			//	mouseXyLabel.Content = mouseX.ToString() + " - " + cursorPos.Y.ToString();
-			//	keyLabel.Content = Math.Round(pitch, 2).ToString() + "  " + Math.Round(f, 3).ToString() + "Hz  (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
+			//	keyLabel.Content = Math.Round(pitch, 2).ToString() + "  (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
 			//}
 			//else
 			//{
@@ -365,6 +371,11 @@ namespace SynthSharpGui
 					}
 				}
 			}
+		}
+
+		private void Window_Closing_1(object sender, System.ComponentModel.CancelEventArgs e)
+		{
+			synth.Dispose();
 		}
 
 
