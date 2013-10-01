@@ -5,29 +5,32 @@
         PreviewKeyDown="Window_PreviewKeyDown_1"
         PreviewKeyUp="Window_PreviewKeyUp_1" Closing="Window_Closing_1">
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
 
-            <Canvas Grid.Row="0" Margin="20,10,20,10" Name="keypad" PreviewMouseMove="keypad_MouseMove_1" PreviewMouseDown="keypad_MouseDown_1" PreviewMouseUp="keypad_MouseUp_1" MouseLeave="keypad_MouseLeave_1"/>
-
-
-            <GroupBox Grid.Row="1" DataContext="{Binding}" Name="SettingsGroup" Header="Keyboard Settings">
-                <CheckBox Content="Quantization" IsChecked="{Binding Quantization}"/>
-            </GroupBox>
+        <Canvas Grid.Row="0" Margin="20,10,20,10" Name="keypad" PreviewMouseMove="keypad_MouseMove_1" PreviewMouseDown="keypad_MouseDown_1" PreviewMouseUp="keypad_MouseUp_1" MouseLeave="keypad_MouseLeave_1"/>
 
 
-        <GroupBox Grid.Row="2" Name="MixerGroup" Header="Synthesizer settings">
-            <SynthSharpGui:SynthMixer x:Name="SynthSettingsPanel" />
+        <GroupBox Grid.Row="1" DataContext="{Binding}" Name="SettingsGroup" Header="Keyboard Settings">
+            <CheckBox Content="Quantization" IsChecked="{Binding Quantization}"/>
         </GroupBox>
 
+        <StackPanel Name="ControlGroup" Grid.Row="2" Orientation="Horizontal">
+            <GroupBox Name="MixerGroup" Header="Synthesizer settings">
+                <SynthSharpGui:SynthMixer x:Name="SynthSettingsPanel" />
+            </GroupBox>
+            <GroupBox Name="EffectsGroup" Header="Effect settings">
+                <SynthSharpGui:EffectSettingsPanel x:Name="effectSettingsPanel"/>
+            </GroupBox>
+        </StackPanel>
     </Grid>
 
 

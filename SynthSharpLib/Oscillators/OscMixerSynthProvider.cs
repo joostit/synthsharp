@@ -6,8 +6,39 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	public class OscMixerSynthProvider : SynthWaveProviderBase
+	public class OscMixerSynthProvider : AudioSourceBase
 	{
+
+		private Boolean enabled = false;
+
+		private Boolean currentEnabledState = false;
+
+		private int lastSign = 1;
+
+		public override Boolean Enabled
+		{
+			get
+			{
+				return enabled;
+			}
+			set
+			{
+				Boolean oldVal = enabled;
+				enabled = value;
+				if (!oldVal && enabled) keyDown();
+				if (oldVal && !enabled) keyUp();
+			}
+		}
+
+		private void keyUp()
+		{
+			
+		}
+
+		private void keyDown()
+		{
+			
+		}
 
 		public Dictionary<OscillatorSettings, MultiwaveOsc> Oscillators { get; private set; }
 	
@@ -102,21 +133,31 @@ namespace SynthSharpLib
 		{
 			for (int iBuff = 0; iBuff < sampleCount; iBuff++)
 			{
-				buffer[iBuff] = (float)createNextSample();
+				buffer[iBuff] = (float)getNextSample();
 			}
 			return sampleCount;
 		}
 
-		public override double createNextSample()
+		public override double getNextSample()
 		{
 			double retval = 0;
 
 			foreach (KeyValuePair<OscillatorSettings, MultiwaveOsc> kvp in Oscillators)
 			{
-				retval += kvp.Value.createNextSample();
+				retval += kvp.Value.getNextSample();
 			}
 
-			return retval;
+			int sign = Math.Sign(retval);
+
+			if (currentEnabledState != enabled)
+			{
+				if (sign != lastSign)	// zero transition
+				{
+					currentEnabledState = enabled;
+				}
+			}
+			if (currentEnabledState) return retval;
+			else return 0;
 		}
 
 		private float key = 0;

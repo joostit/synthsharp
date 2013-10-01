@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	public class MultiwaveOsc: SynthWaveProviderBase
+	public class MultiwaveOsc: AudioSourceBase
 	{
 		private Waveforms currentWaveform = Waveforms.Sine;
 
@@ -35,7 +35,7 @@ namespace SynthSharpLib
 		public MultiwaveOsc()
 		{
 			Frequency = 1000;
-			Amplitude = 0.00001f; // let's not hurt our ears     
+			Amplitude = 0.00000001f;  
 			alpha = 2 * Math.PI / WaveFormat.SampleRate;
 			currentAmplitude = Amplitude;
 		}
@@ -45,14 +45,14 @@ namespace SynthSharpLib
 		{
 			for (int iBuff = 0; iBuff < sampleCount; iBuff++)
 			{
-				buffer[iBuff] = (float) createNextSample();
+				buffer[iBuff] = (float) getNextSample();
 			}
 
 			return sampleCount;
 		}
 
 
-		public override double createNextSample()
+		public override double getNextSample()
 		{
 			double retVal = 0;
 

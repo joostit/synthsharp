@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary xmlns:Utils="clr-namespace:SynthSharp.Utils;assembly=SynthSharp.Utils" >
+            <Utils:AmplitudeConverter x:Name="AmplitudeConverter" x:Key="AmplitudeConverter"></Utils:AmplitudeConverter>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

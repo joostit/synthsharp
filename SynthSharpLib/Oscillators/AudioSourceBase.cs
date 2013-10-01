@@ -7,12 +7,14 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	public abstract class SynthWaveProviderBase : WaveProvider32
+	public abstract class AudioSourceBase : WaveProvider32, IAudioSource
 	{
+
+		public virtual Boolean Enabled { get; set; }
 		public virtual float Frequency { get; set; }
 		public virtual float Amplitude { get; set; }
 
-		public abstract double createNextSample();
+		public abstract double getNextSample();
 		public virtual float Key { get; set; }
 
 

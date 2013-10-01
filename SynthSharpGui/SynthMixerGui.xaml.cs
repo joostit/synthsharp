@@ -35,8 +35,6 @@ namespace SynthSharpGui
 				ctrl.Height = 300;
 				OscStack.Children.Add(ctrl);
 			}
-
-			
 		}
 
 	}

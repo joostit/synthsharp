@@ -1,0 +1,5 @@
+C:\Projects\Synthsharp\Code\synthsharp\SynthSharp.Utils\bin\Debug\SynthSharp.Utils.dll
+C:\Projects\Synthsharp\Code\synthsharp\SynthSharp.Utils\bin\Debug\SynthSharp.Utils.pdb
+C:\Projects\Synthsharp\Code\synthsharp\SynthSharp.Utils\obj\Debug\SynthSharp.Utils.csprojResolveAssemblyReference.cache
+C:\Projects\Synthsharp\Code\synthsharp\SynthSharp.Utils\obj\Debug\SynthSharp.Utils.dll
+C:\Projects\Synthsharp\Code\synthsharp\SynthSharp.Utils\obj\Debug\SynthSharp.Utils.pdb

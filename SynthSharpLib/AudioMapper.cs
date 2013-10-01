@@ -1,0 +1,63 @@
+﻿using NAudio.Wave;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SynthSharpLib
+{
+	public class AudioMapper : WaveProvider32, IDisposable
+	{
+		private IWavePlayer outputDriver;
+
+		public List<IAudioSource> AudioChain { get; private set; }
+
+
+		public AudioMapper()
+		{
+			AudioChain = new List<IAudioSource>();
+		}
+
+		public void initAudio()
+		{
+			string[] AsioDrivers = NAudio.Wave.AsioOut.GetDriverNames();
+
+			NAudio.Wave.AsioOut asioDriver = new AsioOut(0);
+			outputDriver = asioDriver;
+			outputDriver.Init(this);
+			outputDriver.Play();
+		}
+
+
+		public void addToChain(IAudioEffect effect)
+		{
+			effect.assignAudioSource(AudioChain[AudioChain.Count - 1]);
+			AudioChain.Add(effect);
+		}
+
+
+		public void addToChain(IAudioSource source)
+		{
+			if (AudioChain.Count != 0) throw new InvalidOperationException("An audio source must be the first element in a chain");
+			AudioChain.Add(source);
+		}
+
+
+		public override int Read(float[] buffer, int offset, int sampleCount)
+		{
+			IAudioSource lastInChain = AudioChain[AudioChain.Count - 1];
+
+			for (int iBuff = 0; iBuff < sampleCount; iBuff++)
+			{
+				buffer[iBuff] = (float)lastInChain.getNextSample();
+			}
+			return sampleCount;
+		}
+
+		public void Dispose()
+		{
+			outputDriver.Dispose();
+		}
+	}
+}

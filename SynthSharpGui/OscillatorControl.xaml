@@ -4,12 +4,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:synthSharp="clr-namespace:SynthSharpGui"
+             xmlns:SynthSharp.Utils="clr-namespace:SynthSharp.Utils"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="120">
     <Grid Name="MainGrid" DataContext="{Binding}">
         <DockPanel  LastChildFill="true" >
             <DockPanel.Resources>
-                <synthSharp:AmplitudeConverter x:Key="amplitudeConverter"/>
                 <synthSharp:EnumButtonConverter x:Key="enumButtonConverter"/>
                 <synthSharp:OctavesConverter x:Key="OctavesConverter"/>
             </DockPanel.Resources>
@@ -46,7 +46,7 @@
                 </GroupBox>
             </StackPanel>
             <Label DockPanel.Dock="Top" HorizontalAlignment="Center">Power</Label>
-            <Slider HorizontalAlignment="Center" DockPanel.Dock="Top" Orientation="Vertical" VerticalContentAlignment="Stretch" Minimum="-85" Maximum="0" Value="{Binding Path=Amplitude, Converter={StaticResource amplitudeConverter}}"></Slider>
+            <Slider HorizontalAlignment="Center" DockPanel.Dock="Top" Orientation="Vertical" VerticalContentAlignment="Stretch" Minimum="-85" Maximum="0" Value="{Binding Path=Amplitude, Converter={StaticResource ResourceKey=AmplitudeConverter}}"></Slider>
         </DockPanel>
 
     </Grid>

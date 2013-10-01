@@ -44,6 +44,7 @@ namespace SynthSharpGui
 			synth.init();
 
 			SynthSettingsPanel.initialize(synth);
+			effectSettingsPanel.initialize(synth);
 
 			updateTimer = new System.Threading.Timer(new System.Threading.TimerCallback(updateTouch), null, 500, touchUpdateInterval);
 		}
@@ -95,7 +96,6 @@ namespace SynthSharpGui
 			Point cursor = Mouse.GetPosition(keypad);
 			cursorPos = new Point(cursor.X, keypad.RenderSize.Height - cursor.Y);
 			mousePositionValid = true;
-			updateLabels();
 		}
 
 		private Point getCursorPos()
@@ -109,41 +109,19 @@ namespace SynthSharpGui
 			return (Mouse.LeftButton == MouseButtonState.Pressed);
 		}
 
-		private void updateLabels()
-		{
-			//if (mouseDown && mousePositionValid)
-			//{
-			//	double mouseX = cursorPos.X;
-			//	int keyNumber = mouseXToKey(mouseX);
-			//	double pitch = mouseXToPitch(mouseX);
-
-			//	double yVal = Math.Round(mouseYToYPercentage(cursorPos.Y), 1);
-			//	mouseXyLabel.Content = mouseX.ToString() + " - " + cursorPos.Y.ToString();
-			//	keyLabel.Content = Math.Round(pitch, 2).ToString() + "  (" + keyNumberToName(keyNumber) + ") @" + yVal.ToString() + "%";
-			//}
-			//else
-			//{
-			//	mouseXyLabel.Content = "-";
-			//	keyLabel.Content = "-";
-			//}
-		}
-
 		private void keypad_MouseDown_1(object sender, MouseButtonEventArgs e)
 		{
 			mouseDown = true;
-			updateLabels();
 		}
 
 		private void keypad_MouseUp_1(object sender, MouseButtonEventArgs e)
 		{
 			mouseDown = false;
-			updateLabels();
 		}
 
 		private void keypad_MouseLeave_1(object sender, MouseEventArgs e)
 		{
 			mousePositionValid = false;
-			updateLabels();
 		}
 
 
@@ -172,6 +150,7 @@ namespace SynthSharpGui
 				}
 				rect.Height = keypad.RenderSize.Height;
 				rect.Width = keySize;
+				rect.Margin = new Thickness(0);
 				Canvas.SetLeft(rect, i * keySize);
 				Canvas.SetTop(rect, 0);
 				keypad.Children.Add(rect);
@@ -187,6 +166,8 @@ namespace SynthSharpGui
 					label.Foreground = new SolidColorBrush(Colors.Orange);
 				}
 				label.Width = keySize;
+				label.FontSize = 8;
+				label.Margin = new Thickness(0);
 				label.HorizontalContentAlignment = System.Windows.HorizontalAlignment.Center;
 				label.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 				Canvas.SetTop(label, 20);
@@ -311,6 +292,10 @@ namespace SynthSharpGui
 		private void Window_PreviewKeyDown_1(object sender, KeyEventArgs e)
 		{
 			keyboardKey = getKeyByKeyboardKey(e.Key);
+			if (keyboardKey != null)
+			{
+				e.Handled = true;
+			}
 		}
 
 

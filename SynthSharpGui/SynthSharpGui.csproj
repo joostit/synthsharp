@@ -61,12 +61,18 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="AmplitudeConverter.cs" />
+    <Compile Include="EffectSettingsPanel.xaml.cs">
+      <DependentUpon>EffectSettingsPanel.xaml</DependentUpon>
+    </Compile>
     <Compile Include="OctavesConverter.cs" />
     <Compile Include="SynthMixerGui.xaml.cs">
       <DependentUpon>SynthMixerGui.xaml</DependentUpon>
     </Compile>
     <Compile Include="EnumButtonConverter.cs" />
+    <Page Include="EffectSettingsPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -119,6 +125,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\SynthSharp.Utils\SynthSharp.Utils.csproj">
+      <Project>{98f14eca-5179-48b2-809d-2ee032b789f3}</Project>
+      <Name>SynthSharp.Utils</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SynthSharpLib\SynthSharpLib.csproj">
       <Project>{5d12c361-df55-410f-915c-f441fb5eca26}</Project>
       <Name>SynthSharpLib</Name>
