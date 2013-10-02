@@ -14,6 +14,13 @@ namespace SynthSharpLib.Effects.Distortion
 		private double gain = 1;
 		private double hardness = 1;
 
+		public string Name
+		{
+			get
+			{
+				return "Distortion";
+			}
+		}
 
 		private Boolean enabled = true;
 

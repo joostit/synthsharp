@@ -1,6 +1,7 @@
 ﻿using NAudio.Wave;
 using SynthSharpLib.Effects;
 using SynthSharpLib.Effects.Distortion;
+using SynthSharpLib.Effects.EqFilter;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -29,15 +30,23 @@ namespace SynthSharpLib
 			Mixer = initOscillator();
 
 			waveProvider = Mixer;
-			waveProvider.SetWaveFormat(48000, 1);
-			waveProvider.Frequency = 1000;
+			waveProvider.SetWaveFormat(44100, 1);
+			waveProvider.Frequency = 880;
 			waveProvider.Amplitude = 0f;
 
 			DistortionEffect distortion = new DistortionEffect();
 			distortion.Gain = 4;
 
+			EqFilter filter = new EqFilter();
+			EqualizerSettings sets = new EqualizerSettings();
+			sets.Type = FilterTypes.Peaking;
+			sets.F = 1000;
+			sets.Gain = -12;
+			sets.Q = 0.707f;
+
 			AudioMapper.addToChain(Mixer);
 			AudioMapper.addToChain(distortion);
+			AudioMapper.addToChain(filter);
 
 			AudioMapper.initAudio();
 		}

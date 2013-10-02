@@ -31,12 +31,18 @@ namespace SynthSharpGui
 		{
 			foreach (IAudioSource element in synthesizer.AudioMapper.AudioChain)
 			{
+				GroupBox group = new GroupBox();
+
+
 				IAudioEffect effect = element as IAudioEffect;
 
 				if (effect == null) continue;
 
+				group.Header = effect.Name;
 				UserControl ctrl = effect.getGui();
-				effectsStack.Children.Add(ctrl);
+				group.Content = ctrl;
+
+				effectsStack.Children.Add(group);
 			}
 		}
 

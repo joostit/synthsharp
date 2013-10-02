@@ -1,4 +1,5 @@
 ﻿using SynthSharpLib;
+using SynthSharpLib.Effects.EqFilter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,6 +38,7 @@ namespace SynthSharpGui
 			SynthSettingsPanel.initialize(synth);
 			effectSettingsPanel.initialize(synth);
 			keyPanel.setSynth(synth);
+
 			
 		}
 
