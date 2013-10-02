@@ -8,7 +8,7 @@ namespace SynthSharpLib
 {
 	public interface IMidiTarget
 	{
-
+		void noteChange(float oldKey, float newKey, float newAmplitude);
 		void noteOn(float key, float amplitude);
 		void noteOff(float key);
 

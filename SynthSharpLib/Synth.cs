@@ -15,22 +15,11 @@ namespace SynthSharpLib
 		public AudioMapper AudioMapper { get; private set; }
 
 		public OscMixerSynthProvider Mixer { get; private set; }
-
-		public SynthSettings settings;
 		
 		private AudioSourceBase waveProvider;
 
-		private ControllerParams currentControls = new ControllerParams();
-		private ControllerParams previousControls = new ControllerParams();
-
-		private System.Threading.Timer updateTimer;
-
-		Stopwatch qWatch = new Stopwatch();
-		double qKey;
-
 		public Synth()
 		{
-			settings = new SynthSettings();
 		}
 
 		public void init()
@@ -51,8 +40,6 @@ namespace SynthSharpLib
 			AudioMapper.addToChain(distortion);
 
 			AudioMapper.initAudio();
-
-			updateTimer = new System.Threading.Timer(updateCallback, null, 500, 10);
 		}
 
 
@@ -105,79 +92,7 @@ namespace SynthSharpLib
 			mixer.AddOscillator(sets);
 			return mixer;
 		}
-
-		public void updateCallback(object na)
-		{
-			ControllerParams correctedControls = getCorrectedControllParams();
-			
-			waveProvider.Key = (float) correctedControls.Key;
-
-			if (!correctedControls.Enabled)
-			{
-				waveProvider.Amplitude = 0.0000000001f;
-				waveProvider.Enabled = false;
-			}
-			else
-			{
-				waveProvider.Amplitude = correctedControls.Amplitude;
-				waveProvider.Enabled = true;
-			}
-
-			copyNewToOldControlState(correctedControls);
-		}
-
-
-
-		private ControllerParams getCorrectedControllParams()
-		{
-			ControllerParams ctrl = new ControllerParams();
-
-			ctrl.Enabled = currentControls.Enabled;
-			ctrl.Amplitude = currentControls.Amplitude;
-
-			// Snap key to whole note
-			if (!previousControls.Enabled && currentControls.Enabled && settings.Quantization)
-			{
-				ctrl.Key = Math.Round(currentControls.Key);
-				qWatch.Restart();
-				qKey = ctrl.Key;
-			}
-			else
-			{
-				double qTime = qWatch.ElapsedMilliseconds;
-				if ((qTime < settings.QuantizationTime) && settings.Quantization)
-				{
-					double difference = currentControls.Key - previousControls.Key;
-					double correction = (settings.QuantizationTime - qTime) * (difference / settings.QuantizationTime);
-					ctrl.Key = currentControls.Key - correction;
-				}
-				else
-				{
-					ctrl.Key = currentControls.Key;
-				}
-			}
-
-			return ctrl;
-		}
-
-
-
-
-		private void copyNewToOldControlState(ControllerParams newCtrl )
-		{
-			previousControls.Amplitude = newCtrl.Amplitude;
-			previousControls.Enabled = newCtrl.Enabled;
-			previousControls.Key = newCtrl.Key;
-		}
-
-
-		public void updateOutput(Boolean enabled, double amplitude, double key )
-		{
-			currentControls.Key = key;
-			currentControls.Amplitude = (float) amplitude;
-			currentControls.Enabled = enabled;
-		}
-
+		
 
 		public void Dispose()
 		{
@@ -186,14 +101,21 @@ namespace SynthSharpLib
 
 		public void noteOn(float key, float amplitude)
 		{
-			currentControls.Key = key;
-			currentControls.Amplitude = amplitude;
-			currentControls.Enabled = true;
+			waveProvider.Amplitude = amplitude;
+			waveProvider.Key = key;
+			waveProvider.Enabled = true;
+		}
+
+		public void noteChange(float oldKey, float newKey, float newAmplitude)
+		{
+			waveProvider.Amplitude = newAmplitude;
+			waveProvider.Key = newKey;
+			waveProvider.Enabled = true;
 		}
 
 		public void noteOff(float key)
 		{
-			currentControls.Enabled = false;
+			waveProvider.Enabled = false;
 		}
 	}
 }

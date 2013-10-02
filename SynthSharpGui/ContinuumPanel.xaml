@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="SynthSharpGui.ContinuumPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" Focusable="True" d:DesignWidth="300" Loaded="UserControl_Loaded_1" SizeChanged="UserControl_SizeChanged_1" PreviewKeyDown="UserControl_PreviewKeyDown_1" PreviewKeyUp="UserControl_PreviewKeyUp_1">
+    <Grid>
+        <Canvas Focusable="True" Grid.Row="0" Margin="20,10,20,10" Name="keypad" PreviewMouseMove="keypad_MouseMove_1" PreviewMouseDown="keypad_MouseDown_1" PreviewMouseUp="keypad_MouseUp_1" MouseLeave="keypad_MouseLeave_1"/>
+    </Grid>
+</UserControl>

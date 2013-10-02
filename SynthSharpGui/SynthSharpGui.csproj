@@ -61,6 +61,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="ContinuumPanel.xaml.cs">
+      <DependentUpon>ContinuumPanel.xaml</DependentUpon>
+    </Compile>
     <Compile Include="EffectSettingsPanel.xaml.cs">
       <DependentUpon>EffectSettingsPanel.xaml</DependentUpon>
     </Compile>
@@ -69,6 +72,10 @@
       <DependentUpon>SynthMixerGui.xaml</DependentUpon>
     </Compile>
     <Compile Include="EnumButtonConverter.cs" />
+    <Page Include="ContinuumPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="EffectSettingsPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

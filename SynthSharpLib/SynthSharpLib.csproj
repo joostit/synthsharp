@@ -58,9 +58,10 @@
       <DependentUpon>DistortionControlGui.xaml</DependentUpon>
     </Compile>
     <Compile Include="Effects\Distortion\DistortionEffect.cs" />
+    <Compile Include="Effects\IIRFilter\IIRFilter.cs" />
     <Compile Include="Interfaces\IAudioEffect.cs" />
     <Compile Include="IAudioSource.cs" />
-    <Compile Include="IMidiTarget.cs" />
+    <Compile Include="Interfaces\IMidiTarget.cs" />
     <Compile Include="Oscillators\MultiwaveOsc.cs" />
     <Compile Include="Oscillators\OscillatorSettings.cs" />
     <Compile Include="Oscillators\OscMixerSynthProvider.cs" />

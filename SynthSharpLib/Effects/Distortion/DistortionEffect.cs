@@ -8,7 +8,7 @@ using System.Windows.Controls;
 
 namespace SynthSharpLib.Effects.Distortion
 {
-	public class DistortionEffect : IAudioEffect, IAudioSource, INotifyPropertyChanged
+	public class DistortionEffect : IAudioEffect, INotifyPropertyChanged
 	{
 		private IAudioSource source;
 		private double gain = 1;
