@@ -10,7 +10,6 @@
     <Grid Name="MainGrid" DataContext="{Binding}">
         <DockPanel  LastChildFill="true" >
             <DockPanel.Resources>
-                <synthSharp:EnumButtonConverter x:Key="enumButtonConverter"/>
                 <synthSharp:OctavesConverter x:Key="OctavesConverter"/>
             </DockPanel.Resources>
             
@@ -39,9 +38,9 @@
                 <GroupBox Header="Wave" >
 
                     <StackPanel>
-                        <RadioButton Name="sineButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource enumButtonConverter}, ConverterParameter=Sine}">Sine</RadioButton>
-                        <RadioButton Name="blockButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource enumButtonConverter}, ConverterParameter=Block}">Block</RadioButton>
-                        <RadioButton Name="sawButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource enumButtonConverter}, ConverterParameter=Saw}">Saw</RadioButton>
+                        <RadioButton Name="sineButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource EnumButtonConverter}, ConverterParameter=Sine}">Sine</RadioButton>
+                        <RadioButton Name="blockButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource EnumButtonConverter}, ConverterParameter=Block}">Block</RadioButton>
+                        <RadioButton Name="sawButton" IsChecked="{Binding Path=Waveform, Converter={StaticResource EnumButtonConverter}, ConverterParameter=Saw}">Saw</RadioButton>
                     </StackPanel>
                 </GroupBox>
             </StackPanel>

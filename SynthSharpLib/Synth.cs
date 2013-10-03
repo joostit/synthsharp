@@ -38,11 +38,11 @@ namespace SynthSharpLib
 			distortion.Gain = 4;
 
 			EqFilter filter = new EqFilter();
-			EqualizerSettings sets = new EqualizerSettings();
-			sets.Type = FilterTypes.Peaking;
-			sets.F = 1000;
-			sets.Gain = -12;
-			sets.Q = 0.707f;
+
+			filter.Settings.Type = FilterTypes.Peak;
+			filter.Settings.F = 440;
+			filter.Settings.Gain = 0;
+			filter.Settings.Q = 10;//0.707f;
 
 			AudioMapper.addToChain(Mixer);
 			AudioMapper.addToChain(distortion);
@@ -66,35 +66,35 @@ namespace SynthSharpLib
 			mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
-			sets.Amplitude = .9f;
+			sets.Amplitude = .0001f;
 			sets.PitchShiftCents = 0;
 			sets.PitchShiftNotes = 12;
 			sets.Waveform = Waveforms.Sine;
 			mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
-			sets.Amplitude = .7f;
+			sets.Amplitude = .0001f;
 			sets.PitchShiftCents = 10;
 			sets.PitchShiftNotes = 24;
 			sets.Waveform = Waveforms.Sine;
 			mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
-			sets.Amplitude = .5f;
+			sets.Amplitude = .0001f;
 			sets.PitchShiftCents = 8;
 			sets.PitchShiftNotes = 36;
 			sets.Waveform = Waveforms.Sine;
 			mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
-			sets.Amplitude = .4f;
+			sets.Amplitude = .0001f;
 			sets.PitchShiftCents = 15;
 			sets.PitchShiftNotes = 48;
 			sets.Waveform = Waveforms.Sine;
 			mixer.AddOscillator(sets);
 
 			sets = new OscillatorSettings();
-			sets.Amplitude = .01f;
+			sets.Amplitude = .0001f;
 			sets.PitchShiftCents = 5;
 			sets.PitchShiftNotes = 5;
 			sets.Waveform = Waveforms.Sine;

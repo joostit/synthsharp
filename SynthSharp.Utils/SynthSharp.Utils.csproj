@@ -46,6 +46,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AmplitudeConverter.cs" />
+    <Compile Include="EnumButtonConverter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoundingConverter.cs" />
   </ItemGroup>

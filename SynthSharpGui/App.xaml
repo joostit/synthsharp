@@ -5,6 +5,7 @@
     <Application.Resources>
         <ResourceDictionary xmlns:Utils="clr-namespace:SynthSharp.Utils;assembly=SynthSharp.Utils" >
             <Utils:AmplitudeConverter x:Name="AmplitudeConverter" x:Key="AmplitudeConverter"></Utils:AmplitudeConverter>
+            <Utils:EnumButtonConverter x:Name="EnumButtonConverter" x:Key="EnumButtonConverter"></Utils:EnumButtonConverter>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

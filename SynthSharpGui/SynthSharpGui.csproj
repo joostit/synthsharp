@@ -71,7 +71,6 @@
     <Compile Include="SynthMixerGui.xaml.cs">
       <DependentUpon>SynthMixerGui.xaml</DependentUpon>
     </Compile>
-    <Compile Include="EnumButtonConverter.cs" />
     <Page Include="ContinuumPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

@@ -19,9 +19,8 @@ namespace SynthSharpLib.Effects.EqFilter
 			}
 		}
 
-
-		private float[] x = new float[3];
-		private float[] y = new float[3];
+		double z1;
+		double z2;
 
 		private IAudioSource source;
 
@@ -93,26 +92,18 @@ namespace SynthSharpLib.Effects.EqFilter
 				PropertyChanged(this, new PropertyChangedEventArgs(name));
 			}
 		}
-		
+
 
 		/// <summary>
-		/// Applies a filter using a direct form 1 biquad. All coefficients should be prenormalized (divided by) with a0
+		/// Applies a filter using a direct form 2 biquad.
 		/// </summary>
 		/// <param name="inputSample"></param>
-		private float filter(float inputSample)
+		private float filter(float input)
 		{
-			// First shift the state buffers
-			x[2] = x[1];
-			x[1] = x[0];
-			x[0] = inputSample;
-
-			y[2] = y[1];
-			y[1] = y[0];
-
-			// Calculate
-			y[0] = coeffs.b0 * x[0] + coeffs.b1 * x[1] + coeffs.b2 * x[2] - coeffs.a1 * y[1] - coeffs.a2 * y[2];
-
-			return y[0];
+			double output = input * coeffs.a0 + z1;
+			z1 = input * coeffs.a1 + z2 - coeffs.b1 * output;
+			z2 = input * coeffs.a2 - coeffs.b2 * output;
+			return (float)output;
 		}
 
 	}

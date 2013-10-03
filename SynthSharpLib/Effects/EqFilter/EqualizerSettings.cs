@@ -25,7 +25,7 @@ namespace SynthSharpLib.Effects.EqFilter
 			}
 		}
 
-		private FilterTypes type = FilterTypes.Peaking;
+		private FilterTypes type = FilterTypes.Peak;
 
 		public FilterTypes Type
 		{
@@ -84,42 +84,13 @@ namespace SynthSharpLib.Effects.EqFilter
 			}
 		}
 
-		private float bandwidth = 1;
-		public float Bandwidth
-		{
-			get
-			{
-				return bandwidth;
-			}
-			set
-			{
-				bandwidth = value;
-				raisePropertyChanged("Bandwidth");
-			}
-		}
-
-		private float shelfSlope = 0;
-		public float ShelfSlope
-		{
-			get
-			{
-				return shelfSlope;
-			}
-			set
-			{
-				shelfSlope = value;
-				raisePropertyChanged("ShelfSlope");
-			}
-		}
 
 		public EqualizerSettings()
 		{
-			Type = FilterTypes.Peaking;
+			Type = FilterTypes.Peak;
 			F = 1000;
 			gain = 0;
 			Q = 1;
-			Bandwidth = 1;
-			ShelfSlope = 0;
 		}
 
 		public event PropertyChangedEventHandler PropertyChanged;
