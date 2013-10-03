@@ -24,5 +24,10 @@ namespace SynthSharpLib.Effects.EqFilter
 		{
 			InitializeComponent();
 		}
+
+		private void UserControl_Loaded_1(object sender, RoutedEventArgs e)
+		{
+
+		}
 	}
 }

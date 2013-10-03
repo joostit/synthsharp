@@ -9,7 +9,6 @@ namespace SynthSharpLib.Effects.EqFilter
 	public enum FilterTypes
 	{
 		Peak,
-		Shelf,
 		LowPass,
 		HighPass,
 		BandPass,

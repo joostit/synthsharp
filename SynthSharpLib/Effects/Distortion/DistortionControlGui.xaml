@@ -27,7 +27,7 @@
         <Slider Name="gainSlider" TickFrequency="6" Minimum="0" Maximum="36" HorizontalAlignment="Center" Grid.Row="2" Grid.Column="0" Orientation="Vertical" Value="{Binding Path=Gain, Converter={StaticResource ResourceKey=AmplitudeConverter}}"/>
         <Label HorizontalAlignment="Center" Grid.Row="3" Grid.Column="0" Content="{Binding ElementName=gainSlider, Path=Value, Converter={StaticResource ResourceKey=RoundingConverter}, ConverterParameter=2}"/>
 
-        <Label FontWeight="Bold"  HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1">casc</Label>
+        <Label FontWeight="Bold"  HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1">X</Label>
         <Slider Name="cascadeSlider" TickFrequency="6" Minimum="1" Maximum="10" HorizontalAlignment="Center" Grid.Row="2" Grid.Column="1" Orientation="Vertical" Value="{Binding Path=Cascade}"/>
         <Label HorizontalAlignment="Center" Grid.Row="3" Grid.Column="1" Content="{Binding ElementName=cascadeSlider, Path=Value, Converter={StaticResource ResourceKey=RoundingConverter}, ConverterParameter=2}"/>
 

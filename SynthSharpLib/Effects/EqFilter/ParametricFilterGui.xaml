@@ -3,25 +3,68 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:local="clr-namespace:SynthSharpLib.Effects.EqFilter"
              mc:Ignorable="d" 
-             Width="100"
-             MinHeight="250">
+             Width="90"
+             MinHeight="250" Loaded="UserControl_Loaded_1">
     <Grid DataContext="{Binding}">
+        <Grid.Resources>
+            <ResourceDictionary xmlns:Utils="clr-namespace:SynthSharp.Utils;assembly=SynthSharp.Utils" >
+                <Utils:RoundingConverter x:Key="RoundingConverter"></Utils:RoundingConverter>
+
+                <ObjectDataProvider x:Key="FilterTypes" 
+                        MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+                    <ObjectDataProvider.MethodParameters>
+                        <x:Type TypeName="local:FilterTypes" />
+                    </ObjectDataProvider.MethodParameters>
+                </ObjectDataProvider>
+
+            </ResourceDictionary>
+
+        </Grid.Resources>
         <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
+            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" IsChecked="{Binding Path=Enabled}">Enabled</CheckBox>
-        <Slider Name="gainSlider" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" TickPlacement="Both" TickFrequency="6" Minimum="-24" Maximum="24" Value="{Binding Path=Gain}" Orientation="Vertical"/>
-        <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" Content="{Binding ElementName=gainSlider, Path=Value}"/>
-    
-    
+
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left">Gain:</Label>
+            <Slider Name="gainSlider" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" TickPlacement="Both" TickFrequency="6" Minimum="-24" Maximum="24" Value="{Binding Path=Gain}" Orientation="Vertical"/>
+            <Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Content="{Binding ElementName=gainSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=1}"/>
+
+            <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">f:</Label>
+            <Slider Name="fSlider" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" TickPlacement="Both" TickFrequency="1000" Minimum="-20" Maximum="20000" Value="{Binding Path=F}" Orientation="Vertical"/>
+            <Label Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Content="{Binding ElementName=fSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=0}"/>
+
+
+        </Grid>
+
+                <ComboBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" ItemsSource="{Binding Source={StaticResource FilterTypes}}" SelectedItem="{Binding Path=Type}"/>
+        <Label Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right">f:</Label>
+        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Path=F}"/>
+        <Label Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right">q:</Label>
+        <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Path=Q}"/>
+
+
     </Grid>
 </UserControl>
