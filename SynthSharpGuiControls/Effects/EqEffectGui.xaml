@@ -16,6 +16,7 @@
                     <ResourceDictionary xmlns:EqFilters="clr-namespace:SynthSharpLib.Effects.EqFilter;assembly=SynthSharpLib"
                         xmlns:Utils="clr-namespace:SynthSharp.Utils;assembly=SynthSharp.Utils" >
                         <Utils:RoundingConverter x:Key="RoundingConverter"/>
+                        <Utils:LogSliderConverter x:Key="LogSliderConverter"/>
 
                         <ObjectDataProvider x:Key="FilterTypes" 
                         MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
@@ -59,7 +60,7 @@
             <Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Content="{Binding ElementName=gainSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=1}"/>
 
             <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">f:</Label>
-            <Slider Name="fSlider" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" TickPlacement="Both" TickFrequency="2000" Minimum="-20" Maximum="20000" Value="{Binding Path=F}" Orientation="Vertical"/>
+            <Slider Name="fSlider" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" TickPlacement="Both" Minimum="1.30" Maximum="4.30" Value="{Binding Path=F, Converter={StaticResource LogSliderConverter}}" Orientation="Vertical"/>
             <Label Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Content="{Binding ElementName=fSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=0}"/>
 
         </Grid>

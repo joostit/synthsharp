@@ -54,6 +54,7 @@ namespace SynthSharpLib
 			AudioPath.addToChain(eq);
 			AudioPath.addToChain(envelope);
 
+			Mixer.Amplitude = 1;
 			AudioPath.initAudio();
 		}
 

@@ -7,16 +7,16 @@
              d:DesignHeight="300" d:DesignWidth="60">
     <Grid>
         <StackPanel Name="OscStack" Orientation="Horizontal">
+            <GroupBox Header="Amplitude">
             <Grid x:Name="Mixergrid" DataContext="{Binding}"> 
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
-                <Label Grid.Column="0">amplitude</Label>
-                <Slider Grid.Row="1" HorizontalContentAlignment="Center" TickPlacement="Both" TickFrequency="12" HorizontalAlignment="Center" Orientation="Vertical" Name="ampSlider" Minimum="-85" Maximum="0" Value="{Binding Path=Amplitude, Converter={StaticResource ResourceKey=AmplitudeConverter}}"></Slider>
-                <Label Grid.Row="2" Content="{Binding ElementName=ampSlider, Path=Value, Converter={StaticResource ResourceKey=RoundingConverter}, ConverterParameter=0}" HorizontalAlignment="Center" />
+                <Slider Grid.Row="0" HorizontalContentAlignment="Center" TickPlacement="Both" TickFrequency="12" HorizontalAlignment="Center" Orientation="Vertical" Name="ampSlider" Minimum="-85" Maximum="0" Value="{Binding Path=Amplitude, Converter={StaticResource ResourceKey=AmplitudeConverter}}"></Slider>
+                <Label Grid.Row="1" Content="{Binding ElementName=ampSlider, Path=Value, Converter={StaticResource ResourceKey=RoundingConverter}, ConverterParameter=0}" HorizontalAlignment="Center" />
             </Grid>
+            </GroupBox>
         </StackPanel>
 
     </Grid>

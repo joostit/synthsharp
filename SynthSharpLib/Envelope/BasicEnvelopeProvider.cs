@@ -18,7 +18,7 @@ namespace SynthSharpLib.Envelope
 
 		private const double minAttackAmplitude = -90;
 
-		private const double maxAttackAmplitude = 0; // 0dB
+		private const double maxAttackAmplitude = -1; // 0dB
 
 		private const double endAmplitude = -100; 
 
