@@ -1,4 +1,5 @@
 ﻿using NAudio.Wave;
+using SynthSharpLib.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,16 +8,31 @@ using System.Threading.Tasks;
 
 namespace SynthSharpLib
 {
-	public abstract class AudioSourceBase : WaveProvider32, IAudioSource
+	public abstract class AudioSourceBase : WaveProvider32, IAudioSource, ITriggerableSource
 	{
+		protected Boolean noteCurrentlyOn = false;
 
-		public virtual Boolean Enabled { get; set; }
+		public virtual void NoteOn(float key)
+		{
+			noteCurrentlyOn = true;
+		}
+		public virtual void NoteOff()
+		{
+			noteCurrentlyOn = false;
+		}
+
+		public virtual void ChangeKey(float newKey)
+		{
+			Key = newKey;
+		}
+
+		//public virtual Boolean Enabled { get; set; }
 		public virtual float Frequency { get; set; }
 		public virtual float Amplitude { get; set; }
 
 		public abstract double getNextSample();
 		public virtual float Key { get; set; }
-
+		
 
 		/// <summary>
 		/// Converts the key to an audio frequency

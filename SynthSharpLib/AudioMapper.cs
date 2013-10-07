@@ -1,4 +1,5 @@
 ﻿using NAudio.Wave;
+using SynthSharpLib.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -60,6 +61,42 @@ namespace SynthSharpLib
 		public void Dispose()
 		{
 			outputDriver.Dispose();
+		}
+
+		public void noteOn(float key)
+		{
+			foreach (IAudioSource source in AudioChain)
+			{
+				ITriggerableSource triggerable = source as ITriggerableSource;
+				if (triggerable != null)
+				{
+					triggerable.NoteOn(key);
+				}
+			}
+		}
+
+		public void noteOff()
+		{
+			foreach (IAudioSource source in AudioChain)
+			{
+				ITriggerableSource triggerable = source as ITriggerableSource;
+				if (triggerable != null)
+				{
+					triggerable.NoteOff();
+				}
+			}
+		}
+
+		public void noteChange(float newKey)
+		{
+			foreach (IAudioSource source in AudioChain)
+			{
+				ITriggerableSource triggerable = source as ITriggerableSource;
+				if (triggerable != null)
+				{
+					triggerable.ChangeKey(newKey);
+				}
+			}
 		}
 	}
 }

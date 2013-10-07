@@ -10,54 +10,50 @@ namespace SynthSharpLib
 	public class OscMixerSynthProvider : AudioSourceBase
 	{
 
-		private Boolean enabled = false;
-
-		private Boolean currentEnabledState = false;
-
 		private int lastSign = 1;
 
-		private IModulator amplitudeModulator;
+		//private IModulator amplitudeModulator;
 
-		private double currentAmplitudeModulation = 1;
+		//private double currentAmplitudeModulation = 1;
 
-		public IModulator AmplitudeModulator
+		//public IModulator AmplitudeModulator
+		//{
+		//	get
+		//	{
+		//		return amplitudeModulator;
+		//	}
+		//	set
+		//	{
+		//		amplitudeModulator = value;
+		//	}
+		//}
+
+		//public override void NoteOff()
+		//{
+		//	if (this.noteCurrentlyOn)
+		//	{
+		//		noteCurrentlyOn = false;
+		//		if (amplitudeModulator != null)
+		//		{
+		//			amplitudeModulator.noteOffTrigger();
+		//		}
+		//	}
+		//}
+
+		public override void NoteOn(float key)
 		{
-			get
+			if (this.key != key)
 			{
-				return amplitudeModulator;
+				this.key = key;
 			}
-			set
-			{
-				amplitudeModulator = value;
-			}
-		}
-
-		public override Boolean Enabled
-		{
-			get
-			{
-				return enabled;
-			}
-			set
-			{
-				Boolean oldVal = enabled;
-				enabled = value;
-				if (!oldVal && enabled) keyDown();
-				if (oldVal && !enabled) keyUp();
-			}
-		}
-
-		private void keyUp()
-		{
-			
-		}
-
-		private void keyDown()
-		{
-			if (amplitudeModulator != null)
-			{
-				amplitudeModulator.trigger();
-			}
+			//if (!this.noteCurrentlyOn)
+			//{
+			//	noteCurrentlyOn = true;
+			//	if (amplitudeModulator != null)
+			//	{
+			//		amplitudeModulator.noteOnTrigger();
+			//	}
+			//}
 		}
 
 		public Dictionary<OscillatorSettings, MultiwaveOsc> Oscillators { get; private set; }
@@ -170,29 +166,18 @@ namespace SynthSharpLib
 			int sign = Math.Sign(retval);
 			if (sign != lastSign)	// zero transition
 			{
-				if (amplitudeModulator != null)
-				{
-					currentAmplitudeModulation = amplitudeModulator.getModulation();
-				}
+				//if (amplitudeModulator != null)
+				//{
+				//	currentAmplitudeModulation = amplitudeModulator.getModulation();
+				//}
 
-				if (currentEnabledState != enabled)
-				{
-
-					currentEnabledState = enabled;
-				}
 			}
 
 			lastSign = sign;
 
-			if (currentEnabledState)
-			{
-				retval = retval * currentAmplitudeModulation;
-				return retval;
-			}
-			else
-			{
-				return 0;
-			}
+			//retval = retval * currentAmplitudeModulation;
+			return retval;
+
 		}
 
 		private float key = 0;

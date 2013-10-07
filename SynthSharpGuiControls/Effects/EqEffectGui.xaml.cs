@@ -30,7 +30,7 @@ namespace SynthSharpGuiControls.Effects
 		public EqEffectGui(EqFilter filter)
 		{
 			InitializeComponent();
-			this.DataContext = filter;
+			this.DataContext = filter.Settings;
 		}
 
 	}

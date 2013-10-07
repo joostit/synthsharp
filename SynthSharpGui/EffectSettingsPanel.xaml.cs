@@ -30,7 +30,7 @@ namespace SynthSharpGui
 
 		public void initialize(Synth synthesizer)
 		{
-			foreach (IAudioSource element in synthesizer.AudioMapper.AudioChain)
+			foreach (IAudioSource element in synthesizer.AudioPath.AudioChain)
 			{
 				GroupBox group = new GroupBox();
 

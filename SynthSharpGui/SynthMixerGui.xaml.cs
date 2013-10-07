@@ -28,6 +28,7 @@ namespace SynthSharpGui
 
 		public void initialize(Synth synthesizer)
 		{
+			Mixergrid.DataContext = synthesizer.Mixer;
 			foreach (OscillatorSettings sets in synthesizer.Mixer.Oscillators.Keys)
 			{
 				OscillatorControl ctrl = new OscillatorControl();

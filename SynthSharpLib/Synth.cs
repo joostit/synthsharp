@@ -14,7 +14,7 @@ namespace SynthSharpLib
 {
     public class Synth : IDisposable, IMidiTarget
     {
-		public AudioMapper AudioMapper { get; private set; }
+		public AudioMapper AudioPath { get; private set; }
 
 		public OscMixerSynthProvider Mixer { get; private set; }
 		
@@ -26,10 +26,10 @@ namespace SynthSharpLib
 
 		public void init()
 		{
-			AudioMapper = new AudioMapper();
+			AudioPath = new AudioMapper();
 
 			Mixer = initOscillator();
-			Mixer.AmplitudeModulator = new BasicEnvelopeProvider();
+			//Mixer.AmplitudeModulator = new BasicEnvelopeProvider();
 
 			waveProvider = Mixer;
 			waveProvider.SetWaveFormat(44100, 1);
@@ -40,24 +40,30 @@ namespace SynthSharpLib
 			DistortionEffect distortion = new DistortionEffect();
 			distortion.Gain = 4;
 
-			EqFilter filter = new EqFilter();
+			EqFilter eq = new EqFilter();
 
-			filter.Settings.Type = FilterTypes.Peak;
-			filter.Settings.F = 440;
-			filter.Settings.Gain = 0;
-			filter.Settings.Q = 10;//0.707f;
+			eq.Settings.Type = FilterTypes.Peak;
+			eq.Settings.F = 440;
+			eq.Settings.Gain = 0;
+			eq.Settings.Q = 10;//0.707f;
 
-			AudioMapper.addToChain(Mixer);
-			AudioMapper.addToChain(distortion);
-			AudioMapper.addToChain(filter);
+			EnvelopeEffect envelope = new EnvelopeEffect();
 
-			AudioMapper.initAudio();
+			AudioPath.addToChain(Mixer);
+			AudioPath.addToChain(distortion);
+			AudioPath.addToChain(eq);
+			AudioPath.addToChain(envelope);
+
+			AudioPath.initAudio();
 		}
 
 
 		private OscMixerSynthProvider initOscillator()
 		{
 			OscMixerSynthProvider mixer = new OscMixerSynthProvider();
+
+			mixer.Amplitude = 0.000000001f;
+
 
 			OscillatorSettings sets;
 
@@ -102,32 +108,36 @@ namespace SynthSharpLib
 			sets.PitchShiftNotes = 5;
 			sets.Waveform = Waveforms.Sine;
 			mixer.AddOscillator(sets);
+			
 			return mixer;
 		}
 		
 
 		public void Dispose()
 		{
-			AudioMapper.Dispose();
+			AudioPath.Dispose();
 		}
 
 		public void noteOn(float key, float amplitude)
 		{
-			waveProvider.Amplitude = amplitude;
-			waveProvider.Key = key;
-			waveProvider.Enabled = true;
+			//waveProvider.Amplitude = amplitude;
+			//waveProvider.Key = key;
+			//waveProvider.NoteOn(key);
+			AudioPath.noteOn(key);
+			//waveProvider.Enabled = true;
 		}
 
 		public void noteChange(float oldKey, float newKey, float newAmplitude)
 		{
-			waveProvider.Amplitude = newAmplitude;
-			waveProvider.Key = newKey;
-			waveProvider.Enabled = true;
+			//waveProvider.Amplitude = newAmplitude;
+			//waveProvider.Key = newKey;
+			AudioPath.noteChange(newKey);
+			//waveProvider.Enabled = true;
 		}
 
 		public void noteOff(float key)
 		{
-			waveProvider.Enabled = false;
+			AudioPath.noteOff();
 		}
 	}
 }

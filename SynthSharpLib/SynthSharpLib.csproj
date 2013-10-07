@@ -55,6 +55,7 @@
     <Compile Include="AudioMapper.cs" />
     <Compile Include="ControllerParams.cs" />
     <Compile Include="Effects\Distortion\DistortionEffect.cs" />
+    <Compile Include="Effects\EnvelopeEffect.cs" />
     <Compile Include="Effects\EqFilter\BiquadCalculator.cs" />
     <Compile Include="Effects\EqFilter\BiquadCoefficients.cs" />
     <Compile Include="Effects\EqFilter\EqFilter.cs" />
@@ -65,6 +66,7 @@
     <Compile Include="Interfaces\IAudioEffect.cs" />
     <Compile Include="IAudioSource.cs" />
     <Compile Include="Interfaces\IMidiTarget.cs" />
+    <Compile Include="Interfaces\ITriggerableSource.cs" />
     <Compile Include="Oscillators\MultiwaveOsc.cs" />
     <Compile Include="Oscillators\OscillatorSettings.cs" />
     <Compile Include="Oscillators\OscMixerSynthProvider.cs" />

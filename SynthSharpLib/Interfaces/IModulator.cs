@@ -10,6 +10,7 @@ namespace SynthSharpLib.Envelope
 	public interface IModulator : INotifyPropertyChanged
 	{
 		double getModulation();
-		void trigger();
+		void noteOnTrigger();
+		void noteOffTrigger();
 	}
 }

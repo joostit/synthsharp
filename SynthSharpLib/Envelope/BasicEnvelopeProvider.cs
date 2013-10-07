@@ -10,10 +10,11 @@ namespace SynthSharpLib.Envelope
 {
 	public class BasicEnvelopeProvider : IModulator
 	{
+		private Boolean noteOn = false;
+
+		Boolean enabled = false;
 
 		private int sustainStartTime = 1;
-		private int releaseStartTime = 2;
-		private int envelopeEndTime = 3;
 
 		private const double minAttackAmplitude = -90;
 
@@ -110,13 +111,21 @@ namespace SynthSharpLib.Envelope
 
 		public double getModulation()
 		{
+			if (!enabled) return 0;
+
 			// First determine in which part of the envelope sequence we are
 			int elapsed = (int)stopwatch.ElapsedMilliseconds;
 
-			if (elapsed < attackTime) return AmplitudeConverter.ampLogToLin(determineAttack(elapsed));
-			if (elapsed < sustainStartTime) return AmplitudeConverter.ampLogToLin(determineDecay(elapsed - attackTime));
-			if (elapsed < releaseStartTime) return AmplitudeConverter.ampLogToLin(determineSustain(elapsed - sustainStartTime));
-			if (elapsed < envelopeEndTime) return AmplitudeConverter.ampLogToLin(determineRelease(elapsed - releaseStartTime));
+			if (noteOn)
+			{
+				if (elapsed < attackTime) return AmplitudeConverter.ampLogToLin(determineAttack(elapsed));
+				if (elapsed < sustainStartTime) return AmplitudeConverter.ampLogToLin(determineDecay(elapsed - attackTime));
+				return AmplitudeConverter.ampLogToLin(sustainAmplitude);
+			}
+			else
+			{
+				if (elapsed < releaseTime) return AmplitudeConverter.ampLogToLin(determineRelease(elapsed));
+			}
 
 			return 0;
 		}
@@ -144,8 +153,16 @@ namespace SynthSharpLib.Envelope
 			return retVal;
 		}
 
-		public void trigger()
+		public void noteOnTrigger()
 		{
+			enabled = true;
+			noteOn = true;
+			stopwatch.Restart();
+		}
+
+		public void noteOffTrigger()
+		{
+			noteOn = false;
 			stopwatch.Restart();
 		}
 
@@ -162,8 +179,6 @@ namespace SynthSharpLib.Envelope
 		private void updateParameters()
 		{
 			sustainStartTime = attackTime + decayTime;
-			releaseStartTime = sustainStartTime + SustainTime;
-			envelopeEndTime = releaseStartTime + releaseTime;
 		}
 
 		public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;

@@ -17,7 +17,11 @@ namespace SynthSharpGuiControls.Effects
 			if (effect as DistortionEffect != null) return new DistortionGui((DistortionEffect)effect);
 			if (effect as SynthSharpLib.Effects.EqFilter.EqFilter != null) return new EqEffectGui((SynthSharpLib.Effects.EqFilter.EqFilter)effect);
 
-			throw new KeyNotFoundException("No User control for the specified effect");
+			Label label = new Label();
+			label.Content = "No controls";
+			UserControl ctrl = new UserControl();
+			ctrl.Content = label;
+			return ctrl;
 		}
 
 	}
