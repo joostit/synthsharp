@@ -23,6 +23,5 @@ namespace SynthSharpGuiControls.Effects
 			ctrl.Content = label;
 			return ctrl;
 		}
-
 	}
 }

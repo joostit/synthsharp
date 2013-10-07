@@ -37,7 +37,6 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="30"/>
@@ -61,15 +60,13 @@
 
             <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">f:</Label>
             <Slider Name="fSlider" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" TickPlacement="Both" Minimum="1.30" Maximum="4.30" Value="{Binding Path=F, Converter={StaticResource LogSliderConverter}}" Orientation="Vertical"/>
-            <Label Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Content="{Binding ElementName=fSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=0}"/>
+            <Label Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Content="{Binding Path=F, Converter={StaticResource RoundingConverter}, ConverterParameter=0}"/>
 
         </Grid>
 
         <ComboBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" ItemsSource="{Binding Source={StaticResource FilterTypes}}" SelectedItem="{Binding Path=Type}"/>
-        <Label Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right">f:</Label>
-        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Path=F}"/>
         <Label Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right">q:</Label>
-        <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Path=Q}"/>
+        <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Path=Q}"/>
 
 
     </Grid>

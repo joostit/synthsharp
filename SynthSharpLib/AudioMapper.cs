@@ -12,11 +12,15 @@ namespace SynthSharpLib
 	{
 		private IWavePlayer outputDriver;
 
+		private MultiplexingWaveProvider waveMultiplexer;
+
 		public List<IAudioSource> AudioChain { get; private set; }
 
 		public AudioMapper()
 		{
 			AudioChain = new List<IAudioSource>();
+			waveMultiplexer = new MultiplexingWaveProvider(new List<IWaveProvider>{this}, 2);
+			waveMultiplexer.ConnectInputToOutput(0, 1);
 		}
 
 		public void initAudio()
@@ -26,7 +30,8 @@ namespace SynthSharpLib
 			NAudio.Wave.AsioOut asioDriver = new AsioOut(0);
 			
 			outputDriver = asioDriver;
-			outputDriver.Init(this);
+			//outputDriver.Init(this);
+			outputDriver.Init(waveMultiplexer);
 			outputDriver.Play();
 		}
 

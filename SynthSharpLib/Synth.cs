@@ -40,18 +40,27 @@ namespace SynthSharpLib
 			DistortionEffect distortion = new DistortionEffect();
 			distortion.Gain = 4;
 
-			EqFilter eq = new EqFilter();
+			EqFilter preEq = new EqFilter();
+			preEq.Settings.Enabled = true;
+			preEq.Settings.F = 1800;
+			preEq.Settings.Q = 0.707f;
+			preEq.Settings.Gain = -80;
+			preEq.Settings.Type = FilterTypes.LowPass;
 
-			eq.Settings.Type = FilterTypes.Peak;
-			eq.Settings.F = 440;
-			eq.Settings.Gain = 0;
-			eq.Settings.Q = 10;//0.707f;
+
+			EqFilter postEq = new EqFilter();
+
+			postEq.Settings.Type = FilterTypes.Peak;
+			postEq.Settings.F = 440;
+			postEq.Settings.Gain = 0;
+			postEq.Settings.Q = 10;//0.707f;
 
 			EnvelopeEffect envelope = new EnvelopeEffect();
 
 			AudioPath.addToChain(Mixer);
+			AudioPath.addToChain(preEq);
 			AudioPath.addToChain(distortion);
-			AudioPath.addToChain(eq);
+			AudioPath.addToChain(postEq);
 			AudioPath.addToChain(envelope);
 
 			Mixer.Amplitude = 1;
