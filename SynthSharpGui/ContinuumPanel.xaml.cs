@@ -182,36 +182,6 @@ namespace SynthSharpGui
 				}
 			}
 
-
-			//if (!currentControls.Enabled)
-			//{
-			//	ctrl.Key = currentControls.Key;
-			//	return ctrl;
-			//}
-
-			//// Snap key to whole note
-			//if (!previousControls.Enabled && currentControls.Enabled && quantization)
-			//{
-			//	ctrl.Key = Math.Round(currentControls.Key);
-			//	qWatch.Restart();
-			//	qKey = ctrl.Key;
-			//}
-			//else
-			//{
-			//	double qTime = qWatch.ElapsedMilliseconds;
-			//	if ((qTime < quantizationTime) && quantization)
-			//	{
-			//		double difference = currentControls.Key - previousControls.Key;
-			//		double correction = (quantizationTime - qTime) * (difference / quantizationTime);
-			//		ctrl.Key = currentControls.Key - correction;
-			//	}
-			//	else
-			//	{
-			//		ctrl.Key = currentControls.Key;
-			//	}
-
-			//}
-
 			previousControls = newCtrl;
 			return newCtrl;
 		}
@@ -424,6 +394,51 @@ namespace SynthSharpGui
 		{
 			switch (key)
 			{
+				case Key.Q:		// C
+					return 3;
+				case Key.D2:	// C#
+					return 4;
+				case Key.W:		// D
+					return 5;
+				case Key.D3:	// D#
+					return 6;
+				case Key.E:		// E
+					return 7;
+				case Key.R:		// F
+					return 8;
+				case Key.D5:	// F#
+					return 9;
+				case Key.T:		// G
+					return 10;
+				case Key.D6:	// G#
+					return 11;
+				case Key.Y:		// A
+					return 12;
+				case Key.D7:	// A#
+					return 13;
+				case Key.U:		// B
+					return 14;
+				case Key.I:		// C
+					return 15;
+				case Key.D9:	// C#
+					return 16;
+				case Key.O:		// D
+					return 17;
+				case Key.D0:	// D#
+					return 18;
+				case Key.P:		// E
+					return 19;
+				case Key.OemOpenBrackets:		// F
+					return 20;
+				case Key.OemPlus:	//F#
+					return 21;
+				case Key.OemCloseBrackets:	// G
+					return 22;
+
+				
+
+
+
 				case Key.Z:		// C
 					return 39;
 				case Key.S:		// C#
