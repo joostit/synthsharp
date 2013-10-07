@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SynthSharpLib.Effects.EqFilter;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,25 +14,23 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace SynthSharpLib.Effects.Distortion
+namespace SynthSharpGuiControls.Effects
 {
-
-	
-
 	/// <summary>
-	/// Interaction logic for DistortionControlGui.xaml
+	/// Interaction logic for EqEffectGui.xaml
 	/// </summary>
-	public partial class DistortionControlGui : UserControl
+	public partial class EqEffectGui : UserControl
 	{
-		public DistortionControlGui()
+		public EqEffectGui()
 		{
 			InitializeComponent();
 		}
 
 
-		public void setDistortionEffect(DistortionEffect effect)
+		public EqEffectGui(EqFilter filter)
 		{
-			this.DataContext = effect;
+			InitializeComponent();
+			this.DataContext = filter;
 		}
 
 	}

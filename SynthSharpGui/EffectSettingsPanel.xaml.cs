@@ -1,4 +1,5 @@
-﻿using SynthSharpLib;
+﻿using SynthSharpGuiControls.Effects;
+using SynthSharpLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,7 +40,7 @@ namespace SynthSharpGui
 				if (effect == null) continue;
 
 				group.Header = effect.Name;
-				UserControl ctrl = effect.getGui();
+				UserControl ctrl = EffectControlHelper.getUserControlForEffect(effect);
 				group.Content = ctrl;
 
 				effectsStack.Children.Add(group);

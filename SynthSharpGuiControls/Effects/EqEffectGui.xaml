@@ -1,25 +1,31 @@
-﻿<UserControl x:Class="SynthSharpLib.Effects.EqFilter.ParametricFilterGui"
+﻿<UserControl x:Class="SynthSharpGuiControls.Effects.EqEffectGui"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
-             xmlns:local="clr-namespace:SynthSharpLib.Effects.EqFilter"
+             xmlns:filter="clr-namespace:SynthSharpLib.Effects.EqFilter"
              mc:Ignorable="d" 
              Width="90"
-             MinHeight="250" Loaded="UserControl_Loaded_1">
+             MinHeight="250">
     <Grid DataContext="{Binding}">
         <Grid.Resources>
-            <ResourceDictionary xmlns:Utils="clr-namespace:SynthSharp.Utils;assembly=SynthSharp.Utils" >
-                <Utils:RoundingConverter x:Key="RoundingConverter"></Utils:RoundingConverter>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
 
-                <ObjectDataProvider x:Key="FilterTypes" 
+                    <ResourceDictionary xmlns:EqFilters="clr-namespace:SynthSharpLib.Effects.EqFilter;assembly=SynthSharpLib"
+                        xmlns:Utils="clr-namespace:SynthSharp.Utils;assembly=SynthSharp.Utils" >
+                        <Utils:RoundingConverter x:Key="RoundingConverter"/>
+
+                        <ObjectDataProvider x:Key="FilterTypes" 
                         MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
-                    <ObjectDataProvider.MethodParameters>
-                        <x:Type TypeName="local:FilterTypes" />
-                    </ObjectDataProvider.MethodParameters>
-                </ObjectDataProvider>
+                            <ObjectDataProvider.MethodParameters>
+                                <x:Type TypeName="EqFilters:FilterTypes" />
+                            </ObjectDataProvider.MethodParameters>
+                        </ObjectDataProvider>
+                    </ResourceDictionary>
 
+                </ResourceDictionary.MergedDictionaries>
             </ResourceDictionary>
 
         </Grid.Resources>
@@ -58,7 +64,7 @@
 
         </Grid>
 
-                <ComboBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" ItemsSource="{Binding Source={StaticResource FilterTypes}}" SelectedItem="{Binding Path=Type}"/>
+        <ComboBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" ItemsSource="{Binding Source={StaticResource FilterTypes}}" SelectedItem="{Binding Path=Type}"/>
         <Label Grid.Row="5" Grid.Column="0" HorizontalAlignment="Right">f:</Label>
         <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Path=F}"/>
         <Label Grid.Row="6" Grid.Column="0" HorizontalAlignment="Right">q:</Label>

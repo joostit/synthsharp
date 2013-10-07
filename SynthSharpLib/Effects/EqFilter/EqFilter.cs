@@ -8,7 +8,7 @@ using System.Windows.Controls;
 
 namespace SynthSharpLib.Effects.EqFilter
 {
-	class EqFilter : IAudioEffect
+	public class EqFilter : IAudioEffect
 	{
 
 		public string Name
@@ -50,13 +50,6 @@ namespace SynthSharpLib.Effects.EqFilter
 		}
 
 		private BiquadCoefficients coeffs = new BiquadCoefficients();
-
-		public System.Windows.Controls.UserControl getGui()
-		{
-			ParametricFilterGui gui = new ParametricFilterGui();
-			gui.DataContext = this.settings;
-			return gui;
-		}
 
 		public void assignAudioSource(IAudioSource source)
 		{

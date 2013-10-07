@@ -135,6 +135,10 @@
       <Project>{98f14eca-5179-48b2-809d-2ee032b789f3}</Project>
       <Name>SynthSharp.Utils</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SynthSharpGuiControls\SynthSharpGuiControls.csproj">
+      <Project>{d2257ea1-ee31-43a8-a622-cc087d83d2e0}</Project>
+      <Name>SynthSharpGuiControls</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SynthSharpLib\SynthSharpLib.csproj">
       <Project>{5d12c361-df55-410f-915c-f441fb5eca26}</Project>
       <Name>SynthSharpLib</Name>

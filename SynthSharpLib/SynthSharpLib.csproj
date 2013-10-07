@@ -54,18 +54,12 @@
   <ItemGroup>
     <Compile Include="AudioMapper.cs" />
     <Compile Include="ControllerParams.cs" />
-    <Compile Include="Effects\Distortion\DistortionControlGui.xaml.cs">
-      <DependentUpon>DistortionControlGui.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Effects\Distortion\DistortionEffect.cs" />
     <Compile Include="Effects\EqFilter\BiquadCalculator.cs" />
     <Compile Include="Effects\EqFilter\BiquadCoefficients.cs" />
     <Compile Include="Effects\EqFilter\EqFilter.cs" />
     <Compile Include="Effects\EqFilter\EqualizerSettings.cs" />
     <Compile Include="Effects\EqFilter\FilterTypes.cs" />
-    <Compile Include="Effects\EqFilter\ParametricFilterGui.xaml.cs">
-      <DependentUpon>ParametricFilterGui.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Envelope\BasicEnvelopeProvider.cs" />
     <Compile Include="Interfaces\IModulator.cs" />
     <Compile Include="Interfaces\IAudioEffect.cs" />
@@ -79,16 +73,6 @@
     <Compile Include="SynthSettings.cs" />
     <Compile Include="Oscillators\AudioSourceBase.cs" />
     <Compile Include="Oscillators\Waveforms.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Page Include="Effects\Distortion\DistortionControlGui.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Effects\EqFilter\ParametricFilterGui.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SynthSharp.Utils\SynthSharp.Utils.csproj">

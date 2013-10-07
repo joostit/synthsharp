@@ -13,9 +13,6 @@ namespace SynthSharpLib
 	{
 		string Name { get; }
 
-		UserControl getGui();
-
 		void assignAudioSource(IAudioSource source);
-
 	}
 }

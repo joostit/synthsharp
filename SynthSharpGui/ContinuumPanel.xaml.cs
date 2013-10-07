@@ -434,11 +434,6 @@ namespace SynthSharpGui
 					return 21;
 				case Key.OemCloseBrackets:	// G
 					return 22;
-
-				
-
-
-
 				case Key.Z:		// C
 					return 39;
 				case Key.S:		// C#

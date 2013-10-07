@@ -104,13 +104,6 @@ namespace SynthSharpLib.Effects.Distortion
 			return result;
 		}
 
-		public UserControl getGui()
-		{
-			DistortionControlGui gui = new DistortionControlGui();
-			gui.setDistortionEffect(this);
-			return gui;
-		}
-
 		public event PropertyChangedEventHandler PropertyChanged;
 
 		private void raisePropertyChanged(string name)
