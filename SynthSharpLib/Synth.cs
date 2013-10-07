@@ -2,6 +2,7 @@
 using SynthSharpLib.Effects;
 using SynthSharpLib.Effects.Distortion;
 using SynthSharpLib.Effects.EqFilter;
+using SynthSharpLib.Envelope;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -28,11 +29,13 @@ namespace SynthSharpLib
 			AudioMapper = new AudioMapper();
 
 			Mixer = initOscillator();
+			Mixer.AmplitudeModulator = new BasicEnvelopeProvider();
 
 			waveProvider = Mixer;
 			waveProvider.SetWaveFormat(44100, 1);
 			waveProvider.Frequency = 880;
 			waveProvider.Amplitude = 0f;
+			
 
 			DistortionEffect distortion = new DistortionEffect();
 			distortion.Gain = 4;

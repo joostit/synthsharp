@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SynthSharpLib.Envelope;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,6 +15,22 @@ namespace SynthSharpLib
 		private Boolean currentEnabledState = false;
 
 		private int lastSign = 1;
+
+		private IModulator amplitudeModulator;
+
+		private double currentAmplitudeModulation = 1;
+
+		public IModulator AmplitudeModulator
+		{
+			get
+			{
+				return amplitudeModulator;
+			}
+			set
+			{
+				amplitudeModulator = value;
+			}
+		}
 
 		public override Boolean Enabled
 		{
@@ -37,7 +54,10 @@ namespace SynthSharpLib
 
 		private void keyDown()
 		{
-			
+			if (amplitudeModulator != null)
+			{
+				amplitudeModulator.trigger();
+			}
 		}
 
 		public Dictionary<OscillatorSettings, MultiwaveOsc> Oscillators { get; private set; }
@@ -148,16 +168,31 @@ namespace SynthSharpLib
 			}
 
 			int sign = Math.Sign(retval);
-
-			if (currentEnabledState != enabled)
+			if (sign != lastSign)	// zero transition
 			{
-				if (sign != lastSign)	// zero transition
+				if (amplitudeModulator != null)
 				{
+					currentAmplitudeModulation = amplitudeModulator.getModulation();
+				}
+
+				if (currentEnabledState != enabled)
+				{
+
 					currentEnabledState = enabled;
 				}
 			}
-			if (currentEnabledState) return retval;
-			else return 0;
+
+			lastSign = sign;
+
+			if (currentEnabledState)
+			{
+				retval = retval * currentAmplitudeModulation;
+				return retval;
+			}
+			else
+			{
+				return 0;
+			}
 		}
 
 		private float key = 0;

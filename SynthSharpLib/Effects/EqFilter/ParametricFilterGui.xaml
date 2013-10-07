@@ -53,9 +53,8 @@
             <Label Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" Content="{Binding ElementName=gainSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=1}"/>
 
             <Label Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">f:</Label>
-            <Slider Name="fSlider" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" TickPlacement="Both" TickFrequency="1000" Minimum="-20" Maximum="20000" Value="{Binding Path=F}" Orientation="Vertical"/>
+            <Slider Name="fSlider" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" TickPlacement="Both" TickFrequency="2000" Minimum="-20" Maximum="20000" Value="{Binding Path=F}" Orientation="Vertical"/>
             <Label Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Content="{Binding ElementName=fSlider, Path=Value, Converter={StaticResource RoundingConverter}, ConverterParameter=0}"/>
-
 
         </Grid>
 

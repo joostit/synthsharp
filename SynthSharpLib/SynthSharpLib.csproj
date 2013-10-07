@@ -66,6 +66,8 @@
     <Compile Include="Effects\EqFilter\ParametricFilterGui.xaml.cs">
       <DependentUpon>ParametricFilterGui.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Envelope\BasicEnvelopeProvider.cs" />
+    <Compile Include="Interfaces\IModulator.cs" />
     <Compile Include="Interfaces\IAudioEffect.cs" />
     <Compile Include="IAudioSource.cs" />
     <Compile Include="Interfaces\IMidiTarget.cs" />

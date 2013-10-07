@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SynthSharpLib.Envelope;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +10,20 @@ namespace SynthSharpLib
 	public class MultiwaveOsc: AudioSourceBase
 	{
 		private Waveforms currentWaveform = Waveforms.Sine;
+
+		private IModulator amplitudeModulator;
+
+		public IModulator AmplitudeModulator
+		{
+			get
+			{
+				return amplitudeModulator;
+			}
+			set
+			{
+				amplitudeModulator = value;
+			}
+		}
 
 		public Waveforms CurrentWaveform
 		{
@@ -69,6 +84,13 @@ namespace SynthSharpLib
 					break;
 			}
 
+
+			if (amplitudeModulator != null)
+			{
+				retVal = retVal * amplitudeModulator.getModulation();
+			}
+			
+
 			return retVal;
 		}
 
@@ -110,6 +132,7 @@ namespace SynthSharpLib
 
 			retVal = (float)(currentAmplitude * ((sawPosition * 2) - 1));
 			currentPhase += alpha * Frequency;
+
 			return retVal;
 		}
 

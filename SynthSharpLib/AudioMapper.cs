@@ -13,7 +13,6 @@ namespace SynthSharpLib
 
 		public List<IAudioSource> AudioChain { get; private set; }
 
-
 		public AudioMapper()
 		{
 			AudioChain = new List<IAudioSource>();
@@ -24,6 +23,7 @@ namespace SynthSharpLib
 			string[] AsioDrivers = NAudio.Wave.AsioOut.GetDriverNames();
 
 			NAudio.Wave.AsioOut asioDriver = new AsioOut(0);
+			
 			outputDriver = asioDriver;
 			outputDriver.Init(this);
 			outputDriver.Play();
@@ -47,12 +47,14 @@ namespace SynthSharpLib
 		public override int Read(float[] buffer, int offset, int sampleCount)
 		{
 			IAudioSource lastInChain = AudioChain[AudioChain.Count - 1];
-
-			for (int iBuff = 0; iBuff < sampleCount; iBuff++)
+			float tmp;
+			for (int iBuff = 0; iBuff < sampleCount; iBuff+=1)
 			{
-				buffer[iBuff] = (float)lastInChain.getNextSample();
+				tmp = (float)lastInChain.getNextSample();
+				buffer[iBuff] = tmp;
+				//buffer[iBuff+1] = tmp;
 			}
-			return sampleCount;
+			return sampleCount * 2;
 		}
 
 		public void Dispose()
