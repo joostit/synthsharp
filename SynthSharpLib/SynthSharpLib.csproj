@@ -54,6 +54,7 @@
   <ItemGroup>
     <Compile Include="AudioMapper.cs" />
     <Compile Include="ControllerParams.cs" />
+    <Compile Include="Effects\ChorusEffect.cs" />
     <Compile Include="Effects\Distortion\DistortionEffect.cs" />
     <Compile Include="Effects\EnvelopeEffect.cs" />
     <Compile Include="Effects\EqFilter\BiquadCalculator.cs" />
@@ -61,6 +62,7 @@
     <Compile Include="Effects\EqFilter\EqFilter.cs" />
     <Compile Include="Effects\EqFilter\EqualizerSettings.cs" />
     <Compile Include="Effects\EqFilter\FilterTypes.cs" />
+    <Compile Include="Effects\LFO.cs" />
     <Compile Include="Envelope\BasicEnvelopeProvider.cs" />
     <Compile Include="Interfaces\IModulator.cs" />
     <Compile Include="Interfaces\IAudioEffect.cs" />

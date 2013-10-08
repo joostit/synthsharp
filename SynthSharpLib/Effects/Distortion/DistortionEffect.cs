@@ -98,11 +98,40 @@ namespace SynthSharpLib.Effects.Distortion
 			{
 				for (int i = 0; i < cascade; i++)
 				{
+					result = softClip(result);
 					result = Math.Tanh(gain * result);
 				}
 			}
 			return result;
 		}
+
+
+
+		public double softClip(double input)
+		{
+			double th = 1.0 / 3.0;
+			double output = 0.0;
+
+			double absIn = Math.Abs(input);
+			if (absIn < th)
+			{
+				output = (input * 2);
+			}
+			else if (absIn < 2 * th)
+			{
+				if (input > 0) output = (3 - (2 - input * 3) * (2 - input * 3)) / 3;
+				else if (input < 0) output = -(3 - (2 - absIn * 3) * (2 - absIn * 3)) / 3;
+			}
+			else if (absIn >= 2 * th)
+			{
+				if (input > 0) output = 1;
+				else if (input < 0) output = -1;
+			}
+
+			return output;
+		}
+ 
+
 
 		public event PropertyChangedEventHandler PropertyChanged;
 

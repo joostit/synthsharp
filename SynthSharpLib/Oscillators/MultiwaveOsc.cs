@@ -51,7 +51,7 @@ namespace SynthSharpLib
 		{
 			Frequency = 1000;
 			Amplitude = 0.00000001f;  
-			alpha = 2 * Math.PI / WaveFormat.SampleRate;
+			alpha = 2 * Math.PI / AudioMapper.InternalSamplingFrequency;
 			currentAmplitude = Amplitude;
 		}
 

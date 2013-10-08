@@ -18,11 +18,13 @@ namespace SynthSharpLib.Envelope
 
 		private const double minAttackAmplitude = -90;
 
-		private const double maxAttackAmplitude = -1; // 0dB
+		private const double maxAttackAmplitude = 0; // 0dB
 
-		private const double endAmplitude = -100; 
+		private const double endAmplitude = -40; 
 
 		private Stopwatch stopwatch = new Stopwatch();
+
+		private double lastModulationValue = 0;
 
 		private int attackTime = 50;
 		public int AttackTime
@@ -53,21 +55,7 @@ namespace SynthSharpLib.Envelope
 			}
 		}
 
-		private int sustainTime = 100;
-		public int SustainTime
-		{
-			get
-			{
-				return sustainTime;
-			}
-			set
-			{
-				sustainTime = value;
-				raisePropertyChanged("SustainTime");
-			}
-		}
-
-
+		
 		private double sustainAmplitude = -6;
 
 		/// <summary>
@@ -87,7 +75,7 @@ namespace SynthSharpLib.Envelope
 		}
 
 
-		private int releaseTime = 1000;
+		private int releaseTime = 500;
 		public int ReleaseTime
 		{
 			get
@@ -118,21 +106,35 @@ namespace SynthSharpLib.Envelope
 
 			if (noteOn)
 			{
-				if (elapsed < attackTime) return AmplitudeConverter.ampLogToLin(determineAttack(elapsed));
-				if (elapsed < sustainStartTime) return AmplitudeConverter.ampLogToLin(determineDecay(elapsed - attackTime));
-				return AmplitudeConverter.ampLogToLin(sustainAmplitude);
+				if (elapsed < attackTime)
+				{
+					lastModulationValue = determineAttack(elapsed);
+					return AmplitudeConverter.ampLogToLin(lastModulationValue);
+				}
+				if (elapsed < sustainStartTime)
+				{
+					lastModulationValue = determineDecay(elapsed - attackTime);
+					return AmplitudeConverter.ampLogToLin(lastModulationValue);
+				}
+				lastModulationValue = sustainAmplitude;
+				return AmplitudeConverter.ampLogToLin(lastModulationValue);
 			}
 			else
 			{
-				if (elapsed < releaseTime) return AmplitudeConverter.ampLogToLin(determineRelease(elapsed));
+				if (elapsed < releaseTime)
+				{
+					lastModulationValue = determineRelease(elapsed);
+					return AmplitudeConverter.ampLogToLin(lastModulationValue);
+				}
 			}
 
-			return 0;
+			lastModulationValue = 0;
+			return lastModulationValue;
 		}
 
 		private double determineRelease(int position)
 		{
-			double retVal = sustainAmplitude + (((endAmplitude -sustainAmplitude) / (double)releaseTime) * position);
+			double retVal = lastModulationValue + (((endAmplitude - lastModulationValue) / (double)releaseTime) * position);
 			return retVal;
 		}
 

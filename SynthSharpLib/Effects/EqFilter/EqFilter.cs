@@ -26,7 +26,7 @@ namespace SynthSharpLib.Effects.EqFilter
 
 		private EqualizerSettings settings = new EqualizerSettings();
 
-		private int fs = 44100;
+		private int fs = Synth.SampleFrequency;
 
 		public int Fs
 		{

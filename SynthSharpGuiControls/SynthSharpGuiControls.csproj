@@ -49,6 +49,9 @@
       <DependentUpon>DistortionGui.xaml</DependentUpon>
     </Compile>
     <Compile Include="Effects\EffectControlHelper.cs" />
+    <Compile Include="Effects\EnvelopeFilterGui.xaml.cs">
+      <DependentUpon>EnvelopeFilterGui.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Effects\EqEffectGui.xaml.cs">
       <DependentUpon>EqEffectGui.xaml</DependentUpon>
     </Compile>
@@ -66,6 +69,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="Effects\DistortionGui.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Effects\EnvelopeFilterGui.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

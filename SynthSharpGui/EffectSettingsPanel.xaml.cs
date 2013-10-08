@@ -34,7 +34,6 @@ namespace SynthSharpGui
 			{
 				GroupBox group = new GroupBox();
 
-
 				IAudioEffect effect = element as IAudioEffect;
 
 				if (effect == null) continue;
@@ -42,6 +41,12 @@ namespace SynthSharpGui
 				group.Header = effect.Name;
 				UserControl ctrl = EffectControlHelper.getUserControlForEffect(effect);
 				group.Content = ctrl;
+
+				if (effectsStack.Children.Count != 0)
+				{
+					HorizontalArrow arrow = new HorizontalArrow();
+					effectsStack.Children.Add(arrow);
+				}
 
 				effectsStack.Children.Add(group);
 			}

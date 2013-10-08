@@ -12,48 +12,12 @@ namespace SynthSharpLib
 
 		private int lastSign = 1;
 
-		//private IModulator amplitudeModulator;
-
-		//private double currentAmplitudeModulation = 1;
-
-		//public IModulator AmplitudeModulator
-		//{
-		//	get
-		//	{
-		//		return amplitudeModulator;
-		//	}
-		//	set
-		//	{
-		//		amplitudeModulator = value;
-		//	}
-		//}
-
-		//public override void NoteOff()
-		//{
-		//	if (this.noteCurrentlyOn)
-		//	{
-		//		noteCurrentlyOn = false;
-		//		if (amplitudeModulator != null)
-		//		{
-		//			amplitudeModulator.noteOffTrigger();
-		//		}
-		//	}
-		//}
-
 		public override void NoteOn(float key)
 		{
 			if (this.key != key)
 			{
 				this.key = key;
 			}
-			//if (!this.noteCurrentlyOn)
-			//{
-			//	noteCurrentlyOn = true;
-			//	if (amplitudeModulator != null)
-			//	{
-			//		amplitudeModulator.noteOnTrigger();
-			//	}
-			//}
 		}
 
 		public Dictionary<OscillatorSettings, MultiwaveOsc> Oscillators { get; private set; }
@@ -163,21 +127,7 @@ namespace SynthSharpLib
 				retval += kvp.Value.getNextSample();
 			}
 
-			int sign = Math.Sign(retval);
-			if (sign != lastSign)	// zero transition
-			{
-				//if (amplitudeModulator != null)
-				//{
-				//	currentAmplitudeModulation = amplitudeModulator.getModulation();
-				//}
-
-			}
-
-			lastSign = sign;
-
-			//retval = retval * currentAmplitudeModulation;
 			return retval;
-
 		}
 
 		private float key = 0;

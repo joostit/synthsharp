@@ -18,6 +18,14 @@ namespace SynthSharpLib.Effects
 
 		private double currentAmplitudeModulation = 0;
 
+		public BasicEnvelopeProvider EnvelopeProvider
+		{
+			get
+			{
+				return (BasicEnvelopeProvider) modulator;
+			}
+		}
+
 		public string Name
 		{
 			get
@@ -41,7 +49,7 @@ namespace SynthSharpLib.Effects
 			double sample = source.getNextSample();
 
 			int sign = Math.Sign(sample);
-			if (sign != lastSign)	// zero transition
+			if (lastSign < sign)	// zero transition to positive only
 			{
 				currentAmplitudeModulation = modulator.getModulation();
 			}

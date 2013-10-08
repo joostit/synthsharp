@@ -67,6 +67,9 @@
     <Compile Include="EffectSettingsPanel.xaml.cs">
       <DependentUpon>EffectSettingsPanel.xaml</DependentUpon>
     </Compile>
+    <Compile Include="HorizontalArrow.xaml.cs">
+      <DependentUpon>HorizontalArrow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="OctavesConverter.cs" />
     <Compile Include="SynthMixerGui.xaml.cs">
       <DependentUpon>SynthMixerGui.xaml</DependentUpon>
@@ -76,6 +79,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="EffectSettingsPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HorizontalArrow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

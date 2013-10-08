@@ -16,6 +16,16 @@ namespace SynthSharpLib
 
 		public List<IAudioSource> AudioChain { get; private set; }
 
+		private static int overSamplingFactor = 2;
+
+		public static int InternalSamplingFrequency
+		{
+			get
+			{
+				return Synth.SampleFrequency * overSamplingFactor;
+			}
+		}
+
 		public AudioMapper()
 		{
 			AudioChain = new List<IAudioSource>();
@@ -53,12 +63,17 @@ namespace SynthSharpLib
 		public override int Read(float[] buffer, int offset, int sampleCount)
 		{
 			IAudioSource lastInChain = AudioChain[AudioChain.Count - 1];
-			float tmp;
-			for (int iBuff = 0; iBuff < sampleCount; iBuff+=1)
+			double totalVal = 0;
+
+			for (int iBuff = 0; iBuff < sampleCount; iBuff += 1)
 			{
-				tmp = (float)lastInChain.getNextSample();
-				buffer[iBuff] = tmp;
-				//buffer[iBuff+1] = tmp;
+				totalVal = 0;
+				for (int oS = 0; oS < overSamplingFactor; oS++)
+				{
+					totalVal += lastInChain.getNextSample();
+				}
+
+				buffer[iBuff] = (float)(totalVal / overSamplingFactor);
 			}
 			return sampleCount * 2;
 		}

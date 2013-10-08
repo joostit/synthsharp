@@ -14,6 +14,9 @@ namespace SynthSharpLib
 {
     public class Synth : IDisposable, IMidiTarget
     {
+
+		public const int SampleFrequency = 44100;
+
 		public AudioMapper AudioPath { get; private set; }
 
 		public OscMixerSynthProvider Mixer { get; private set; }
@@ -29,10 +32,9 @@ namespace SynthSharpLib
 			AudioPath = new AudioMapper();
 
 			Mixer = initOscillator();
-			//Mixer.AmplitudeModulator = new BasicEnvelopeProvider();
 
 			waveProvider = Mixer;
-			waveProvider.SetWaveFormat(44100, 1);
+			waveProvider.SetWaveFormat(Synth.SampleFrequency, 1);
 			waveProvider.Frequency = 880;
 			waveProvider.Amplitude = 0f;
 			
@@ -57,11 +59,14 @@ namespace SynthSharpLib
 
 			EnvelopeEffect envelope = new EnvelopeEffect();
 
+			ChorusEffect chorus = new ChorusEffect();
+
 			AudioPath.addToChain(Mixer);
 			AudioPath.addToChain(preEq);
 			AudioPath.addToChain(distortion);
 			AudioPath.addToChain(postEq);
 			AudioPath.addToChain(envelope);
+			AudioPath.addToChain(chorus);
 
 			Mixer.Amplitude = 1;
 			AudioPath.initAudio();
