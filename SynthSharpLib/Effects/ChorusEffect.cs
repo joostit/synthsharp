@@ -19,7 +19,7 @@ namespace SynthSharpLib.Effects
 
 		double[] buffer = new double[4096];
 
-		int bufferSweepRange = 256;
+		int bufferSweepRange = 128;
 
 		public int BufferSize
 		{
@@ -46,7 +46,7 @@ namespace SynthSharpLib.Effects
 
 		public ChorusEffect()
 		{
-			BufferSize = 1024;
+			BufferSize = 400;
 			lfo.Frequency = 1;
 		}
 
@@ -62,8 +62,8 @@ namespace SynthSharpLib.Effects
 			putInBuffer(sample);
 
 			double lfoVal = lfo.getModulation();
-			double bufferValue= getFromBuffer(lfoVal);
-			return (.6 * sample) + (.4 * bufferValue);
+			double bufferValue = getFromBuffer(lfoVal);
+			return bufferValue; //(.6 * sample) * (.4 * bufferValue);
 		}
 
 		private void putInBuffer(double val)
@@ -76,7 +76,8 @@ namespace SynthSharpLib.Effects
 			}
 		}
 
-
+		private double lastVal = 0;
+		private double lastSweep = 0;
 		private double getFromBuffer(double sweepPosition)
 		{
 			double retVal = 0;
@@ -100,7 +101,17 @@ namespace SynthSharpLib.Effects
 			double baseVal = buffer[intIndex];
 			double sideVal = buffer[sideIndex];
 
-			retVal = baseVal + ((sideVal - baseVal) * absDistancefromIndex);
+			double correction = (sideVal - baseVal) * absDistancefromIndex;
+
+			retVal = baseVal;// +correction;
+
+			//Debug stuff
+			if (Math.Abs(retVal - lastVal) > 0.5)
+			{
+
+			}
+			lastVal = retVal;
+			lastSweep = sweepPosition;
 
 			outPtr++;
 			if (outPtr >= bufferSize)

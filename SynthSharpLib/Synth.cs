@@ -41,6 +41,7 @@ namespace SynthSharpLib
 
 			DistortionEffect distortion = new DistortionEffect();
 			distortion.Gain = 4;
+			distortion.Enabled = false;
 
 			EqFilter preEq = new EqFilter();
 			preEq.Settings.Enabled = true;
@@ -48,6 +49,7 @@ namespace SynthSharpLib
 			preEq.Settings.Q = 0.707f;
 			preEq.Settings.Gain = -80;
 			preEq.Settings.Type = FilterTypes.LowPass;
+			preEq.Settings.Enabled = false;
 
 
 			EqFilter postEq = new EqFilter();
@@ -56,6 +58,7 @@ namespace SynthSharpLib
 			postEq.Settings.F = 440;
 			postEq.Settings.Gain = 0;
 			postEq.Settings.Q = 10;//0.707f;
+			postEq.Settings.Enabled = false;
 
 			EnvelopeEffect envelope = new EnvelopeEffect();
 
