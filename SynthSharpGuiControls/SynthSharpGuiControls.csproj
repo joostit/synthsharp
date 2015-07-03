@@ -45,6 +45,9 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Effects\ChorusEffectGui.xaml.cs">
+      <DependentUpon>ChorusEffectGui.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Effects\DistortionGui.xaml.cs">
       <DependentUpon>DistortionGui.xaml</DependentUpon>
     </Compile>
@@ -68,6 +71,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="Effects\ChorusEffectGui.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Effects\DistortionGui.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

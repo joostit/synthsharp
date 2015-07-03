@@ -18,6 +18,7 @@ namespace SynthSharpGuiControls.Effects
 			if (effect as DistortionEffect != null) return new DistortionGui((DistortionEffect)effect);
 			if (effect as SynthSharpLib.Effects.EqFilter.EqFilter != null) return new EqEffectGui((SynthSharpLib.Effects.EqFilter.EqFilter)effect);
 			if (effect as EnvelopeEffect != null) return new EnvelopeFilterGui((EnvelopeEffect)effect);
+            if (effect as ChorusEffect != null) return new ChorusEffectGui((ChorusEffect)effect);
 
 			Label label = new Label();
 			label.Content = "No controls";

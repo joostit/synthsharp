@@ -19,7 +19,22 @@ namespace SynthSharpLib.Effects
 
 		double[] buffer = new double[4096];
 
-		int bufferSweepRange = 128;
+        private Boolean enabled = true;
+
+        public Boolean Enabled
+        {
+            get
+            {
+                return enabled;
+            }
+            set
+            {
+                enabled = value;
+                raisePropertyChanged("Enabled");
+            }
+        }
+
+        int bufferSweepRange = 128;
 
 		public int BufferSize
 		{
@@ -55,16 +70,22 @@ namespace SynthSharpLib.Effects
 			this.source = source;
 		}
 
-		public double getNextSample()
-		{
-			double sample = source.getNextSample();
-			
-			putInBuffer(sample);
+        public double getNextSample()
+        {
+            double sample = source.getNextSample();
+            if (enabled)
+            {
+                putInBuffer(sample);
 
-			double lfoVal = lfo.getModulation();
-			double bufferValue = getFromBuffer(lfoVal);
-			return bufferValue; //(.6 * sample) * (.4 * bufferValue);
-		}
+                double lfoVal = lfo.getModulation();
+                double bufferValue = getFromBuffer(lfoVal);
+                return bufferValue; //(.6 * sample) * (.4 * bufferValue);
+            }
+            else
+            {
+                return sample;
+            }
+        }
 
 		private void putInBuffer(double val)
 		{
